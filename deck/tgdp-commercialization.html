@@ -5,319 +5,344 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
-   OpenText tokens, mirrored from the ot-design-system skill
-   (colors_and_type.css). Dark surface lock: this deck commits to the
-   canonical dark executive surface for every slide. No section inverts.
+   OpenText tokens (colors_and_type.css). Light executive surface.
+   The deck commits to one visual world: a light ground throughout, with
+   the canonical dark surface reserved for three statement slides.
    ===================================================================== */
 :root{
-  --primary:#0066FF;
-  --primary-darker:#0033CF;
-  --primary-lighter:#3385FF;
-  --primary-lightest:#66A3FF;
-  --dark:#101C2F;
-  --neutral-2:#27364C;
-  --success:#156615;
-  --warning:#faad1f;
-  --danger:#b11206;
-  --success-tint:#d9efd9;
-  --warning-tint:#fde7c0;
-  --critical-tint:#f6d7d4;
+  /* Canonical primary scale */
+  --p-darkest:#00008B; --p-darker:#0033CF; --p-default:#0066FF;
+  --p-lighter:#3385FF; --p-lightest:#66A3FF;
 
-  --surface-0:#0B1422;
-  --surface-1:#101C2F;
-  --surface-2:#16243A;
-  --line:rgba(255,255,255,.12);
-  --line-soft:rgba(255,255,255,.07);
-  --fg:rgba(255,255,255,.95);
-  --fg-2:rgba(255,255,255,.72);
-  --fg-3:rgba(255,255,255,.50);
+  --ink:#101C2F;            /* --dark, headings */
+  --body:#3F4D62;           /* --secondary, body */
+  --muted:rgba(63,77,98,.62);
+  --line:#E7EAEF;           /* canonical hairline */
+  --line-soft:rgba(231,234,239,.7);
+  --paper:#FFFFFF;
+  --ground:#F6F7F7;         /* --light */
+  --deep:#101C2F;
+
+  --success:#156615; --warning:#8a5c00; --danger:#b11206;
+  --success-tint:#d9efd9; --warning-tint:#fde7c0; --critical-tint:#f6d7d4;
 
   --font:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
   --r-small:8px; --r-card:16px; --r-pill:999px;
-
-  --tracking-h1:-.022em; --tracking-h2:-.022em; --tracking-h3:-.021em;
-  --gutter:clamp(24px,5vw,96px);
-  --rail:232px;
+  --shadow:0 10px 30px rgba(16,28,47,.08), 0 5px 10px rgba(16,28,47,.04);
+  --gutter:clamp(22px,4.6vw,88px);
+  --rail:236px;
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:auto}
 body{
-  margin:0; background:var(--surface-1); color:var(--fg-2);
+  margin:0; background:var(--ground); color:var(--body);
   font-family:var(--font); font-weight:300; letter-spacing:-.011em;
   -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
   overflow-x:hidden;
 }
-h1,h2,h3,h4{margin:0; color:var(--fg); font-weight:800; letter-spacing:var(--tracking-h2)}
-p{margin:0}
-ul{margin:0; padding:0; list-style:none}
+h1,h2,h3,h4{margin:0; color:var(--ink); font-weight:800; letter-spacing:-.022em}
+p{margin:0} ul,ol{margin:0; padding:0; list-style:none}
 
-/* ---------- Navigation rail (real navigation, not decoration) -------- */
+/* ---------- Rail ---------- */
 .rail{
   position:fixed; left:0; top:0; bottom:0; width:var(--rail); z-index:40;
-  padding:40px 20px 40px 28px; display:flex; flex-direction:column; gap:2px;
-  border-right:1px solid var(--line-soft); background:var(--surface-0);
+  padding:36px 18px 32px 26px; display:flex; flex-direction:column;
+  background:var(--paper); border-right:1px solid var(--line);
 }
-.rail-mark{
-  font-size:15px; font-weight:800; color:var(--fg); letter-spacing:-.02em;
-  margin-bottom:6px;
-}
-.rail-mark span{color:var(--primary-lightest)}
-.rail-sub{
-  font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
-  color:var(--fg-3); margin-bottom:26px;
-}
-.rail-list{overflow-y:auto; flex:1; margin:0 -8px; padding:0 8px}
+.rail-mark{font-size:15px; font-weight:800; color:var(--ink); letter-spacing:-.02em}
+.rail-mark span{color:var(--p-default)}
+.rail-sub{font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:5px 0 20px}
+.rail-list{overflow-y:auto; flex:1; margin:0 -6px; padding:0 6px}
 .rail-item{
-  display:flex; gap:10px; align-items:baseline; width:100%; text-align:left;
-  background:none; border:0; cursor:pointer; padding:7px 8px;
-  border-radius:var(--r-small); color:var(--fg-3);
-  font-family:var(--font); font-size:12.5px; font-weight:400; letter-spacing:-.006em;
-  transition:color .2s ease, background-color .2s ease;
+  display:flex; gap:9px; align-items:baseline; width:100%; text-align:left;
+  background:none; border:0; cursor:pointer; padding:6px 8px; border-radius:var(--r-small);
+  color:var(--muted); font-family:var(--font); font-size:12.5px; font-weight:400; letter-spacing:-.006em;
+  transition:color .2s, background-color .2s;
 }
-.rail-item:hover{color:var(--fg-2); background:rgba(255,255,255,.04)}
-.rail-item .n{font-variant-numeric:tabular-nums; font-size:10.5px; color:var(--fg-3); min-width:14px}
-.rail-item[aria-current="true"]{color:var(--fg); background:rgba(0,102,255,.14)}
-.rail-item[aria-current="true"] .n{color:var(--primary-lightest)}
-.rail-item:focus-visible{outline:2px solid var(--primary-lighter); outline-offset:2px}
-.rail-progress{height:2px; background:var(--line); border-radius:2px; margin-top:22px; overflow:hidden}
-.rail-progress i{display:block; height:100%; width:0%; background:var(--primary); border-radius:2px}
+.rail-item:hover{color:var(--ink); background:var(--ground)}
+.rail-item .n{font-variant-numeric:tabular-nums; font-size:10px; min-width:14px; color:var(--muted)}
+.rail-item[aria-current="true"]{color:var(--ink); font-weight:600; background:rgba(0,102,255,.08)}
+.rail-item[aria-current="true"] .n{color:var(--p-default)}
+.rail-item:focus-visible{outline:2px solid var(--p-default); outline-offset:2px}
+.rail-progress{height:2px; background:var(--line); border-radius:2px; margin-top:18px; overflow:hidden}
+.rail-progress i{display:block; height:100%; width:0%; background:var(--p-default)}
 
-/* Mobile: rail collapses to a top progress bar */
 .topbar{display:none}
-@media (max-width:900px){
+@media (max-width:960px){
   .rail{display:none}
   .topbar{
-    display:flex; align-items:center; gap:12px;
-    position:fixed; inset:0 0 auto 0; z-index:40; height:52px; padding:0 18px;
-    background:rgba(11,20,34,.88); backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--line-soft);
+    display:flex; align-items:center; gap:10px; position:fixed; inset:0 0 auto 0; z-index:40;
+    height:50px; padding:0 16px; background:rgba(255,255,255,.92); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
   }
-  .topbar b{font-size:13px; font-weight:800; color:var(--fg); letter-spacing:-.02em}
-  .topbar b span{color:var(--primary-lightest)}
-  .topbar em{font-style:normal; font-size:11px; color:var(--fg-3); font-variant-numeric:tabular-nums; margin-left:auto}
-  .topbar-progress{position:absolute; left:0; bottom:0; height:2px; width:0%; background:var(--primary)}
+  .topbar b{font-size:13px; font-weight:800; color:var(--ink)}
+  .topbar b span{color:var(--p-default)}
+  .topbar em{font-style:normal; font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums; margin-left:auto}
+  .topbar-progress{position:absolute; left:0; bottom:0; height:2px; width:0%; background:var(--p-default)}
 }
 
-/* ---------- Slide shell ---------- */
 main{margin-left:var(--rail)}
-@media (max-width:900px){main{margin-left:0; padding-top:52px}}
+@media (max-width:960px){main{margin-left:0; padding-top:50px}}
 
+/* ---------- Slides ---------- */
 .slide{
-  min-height:100dvh; padding:clamp(64px,9vh,110px) var(--gutter);
-  display:flex; flex-direction:column; justify-content:center;
-  position:relative; border-bottom:1px solid var(--line-soft);
+  min-height:100dvh; padding:clamp(54px,8vh,96px) var(--gutter);
+  display:flex; flex-direction:column; justify-content:center; position:relative;
+  background:var(--ground);
 }
-.slide-inner{width:100%; max-width:1400px; margin:0 auto}
+.slide.on-paper{background:var(--paper)}
+.slide.on-deep{background:var(--deep)}
+.slide.on-deep h1,.slide.on-deep h2,.slide.on-deep h3{color:#fff}
+.slide.on-deep{color:rgba(255,255,255,.74)}
+.slide.on-deep .kicker,.slide.on-deep .muted{color:rgba(255,255,255,.56)}
+.slide.on-deep .rule{background:var(--p-lighter)}
+.slide.on-deep .eyebrow{color:var(--p-lightest)}
+.slide-inner{width:100%; max-width:1380px; margin:0 auto}
 
-.eyebrow{
-  font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
-  color:var(--primary-lightest); margin-bottom:20px;
-}
-.kicker{
-  font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
-  color:var(--fg-3);
-}
+.eyebrow{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--p-darker); margin-bottom:18px}
+.kicker{font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
+.h-xl{font-size:clamp(36px,6vw,82px); line-height:1.03; font-weight:900; letter-spacing:-.032em; color:var(--ink)}
+.h-lg{font-size:clamp(28px,4vw,56px); line-height:1.07; font-weight:800; letter-spacing:-.026em; color:var(--ink)}
+.h-md{font-size:clamp(23px,2.5vw,36px); line-height:1.13; font-weight:800; letter-spacing:-.021em; color:var(--ink)}
+.h-sm{font-size:clamp(16px,1.4vw,20px); line-height:1.3; font-weight:700; letter-spacing:-.017em; color:var(--ink)}
+.h-xs{font-size:14.5px; line-height:1.35; font-weight:700; color:var(--ink)}
+.lead{font-size:clamp(15.5px,1.3vw,19px); line-height:1.5; font-weight:300; color:var(--body); max-width:62ch}
+.body{font-size:14.5px; line-height:1.55; font-weight:300; color:var(--body)}
+.body-sm{font-size:13px; line-height:1.5; font-weight:300; color:var(--muted)}
 .h-xl,.h-lg,.h-md{text-wrap:balance}
-.h-xl{font-size:clamp(38px,6.4vw,86px); line-height:1.04; font-weight:900; letter-spacing:-.03em; color:var(--fg)}
-.h-lg{font-size:clamp(30px,4.1vw,58px); line-height:1.08; font-weight:800; letter-spacing:var(--tracking-h1); color:var(--fg)}
-.h-md{font-size:clamp(24px,2.6vw,38px); line-height:1.14; font-weight:800; letter-spacing:var(--tracking-h3); color:var(--fg)}
-.h-sm{font-size:clamp(17px,1.5vw,21px); line-height:1.3; font-weight:700; letter-spacing:-.017em; color:var(--fg)}
-.lead{font-size:clamp(16px,1.35vw,20px); line-height:1.5; font-weight:300; color:var(--fg-2); max-width:60ch}
-.body{font-size:15px; line-height:1.55; font-weight:300; color:var(--fg-2)}
-.body-sm{font-size:13.5px; line-height:1.5; font-weight:300; color:var(--fg-3)}
-.accent{color:var(--primary-lightest)}
-.rule{width:72px; height:4px; background:var(--primary); border-radius:2px}
+.manifesto{text-wrap:initial}
+.accent{color:var(--p-default)}
+.rule{width:64px; height:4px; background:var(--p-default); border-radius:2px}
+.num{font-variant-numeric:tabular-nums}
 
-.pill{
-  display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 11px;
-  border-radius:var(--r-pill); font-size:11px; font-weight:700;
-  letter-spacing:.04em; text-transform:uppercase;
-}
-.pill::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+.pill{display:inline-flex; align-items:center; gap:6px; height:22px; padding:0 10px; border-radius:var(--r-pill);
+  font-size:10.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap}
+.pill::before{content:""; width:5px; height:5px; border-radius:50%; background:currentColor}
 .pill.confirmed{color:var(--success); background:var(--success-tint)}
-.pill.working{color:#8a5c00; background:var(--warning-tint)}
+.pill.working{color:var(--warning); background:var(--warning-tint)}
 .pill.open{color:var(--danger); background:var(--critical-tint)}
 
-.card{
-  background:var(--surface-2); border:1px solid var(--line);
-  border-radius:var(--r-card); padding:26px 28px;
-}
-.card-quiet{background:transparent; border:1px solid var(--line); border-radius:var(--r-card); padding:26px 28px}
+.card{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-card); padding:24px 26px; box-shadow:var(--shadow)}
+.card-flat{background:var(--paper); border:1px solid var(--line); border-radius:var(--r-card); padding:24px 26px}
+.stat{font-size:clamp(40px,5vw,76px); line-height:1; font-weight:900; letter-spacing:-.045em; color:var(--ink); font-variant-numeric:tabular-nums}
+.stat-sm{font-size:clamp(26px,2.9vw,42px); line-height:1; font-weight:900; letter-spacing:-.04em; color:var(--ink); font-variant-numeric:tabular-nums}
 
-.stat{font-size:clamp(44px,5.4vw,82px); line-height:1; font-weight:900; letter-spacing:-.045em; color:var(--fg); font-variant-numeric:tabular-nums}
-.stat-sm{font-size:clamp(30px,3.2vw,46px); line-height:1; font-weight:900; letter-spacing:-.04em; color:var(--fg); font-variant-numeric:tabular-nums}
-
-/* ---------- Slide 1, title ---------- */
-.title-grid{display:grid; gap:clamp(28px,4vw,56px); grid-template-columns:minmax(0,1fr) minmax(0,340px); align-items:end}
-@media (max-width:900px){.title-grid{grid-template-columns:1fr; align-items:start}}
-.title-meta{border-top:1px solid var(--line); padding-top:20px; display:grid; gap:14px}
-.title-meta div{display:grid; gap:3px}
-.title-meta dt{font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--fg-3)}
-.title-meta dd{margin:0; font-size:14px; font-weight:400; color:var(--fg-2); line-height:1.4}
-
-/* ---------- Manifesto ---------- */
-.manifesto{max-width:19ch; text-wrap:initial}
+/* ---------- Title ---------- */
+.title-grid{display:grid; gap:clamp(24px,4vw,56px); grid-template-columns:minmax(0,1fr) minmax(0,320px); align-items:end}
+@media (max-width:960px){.title-grid{grid-template-columns:1fr; align-items:start}}
+.title-meta{border-top:2px solid var(--ink); padding-top:18px; display:grid; gap:13px}
+.title-meta div{display:grid; gap:2px}
+.title-meta dt{font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
+.title-meta dd{margin:0; font-size:13.5px; font-weight:400; color:var(--body); line-height:1.4}
 .mline{display:block; overflow:hidden}
 .mline > span{display:block}
 
-/* ---------- Two-up contrast ---------- */
-.contrast{display:grid; grid-template-columns:1fr 1fr; gap:clamp(20px,3vw,48px); align-items:start}
-@media (max-width:900px){.contrast{grid-template-columns:1fr}}
-.contrast-col{display:grid; gap:16px; align-content:start}
-.contrast-col .head{display:flex; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--line)}
-.contrast-row{display:grid; gap:5px; padding:14px 0}
-.contrast-row + .contrast-row{border-top:1px solid var(--line-soft)}
+/* ---------- Generic split ---------- */
+.split{display:grid; grid-template-columns:1fr 1fr; gap:clamp(20px,3vw,48px); align-items:start}
+@media (max-width:960px){.split{grid-template-columns:1fr}}
+.rows{display:grid}
+.row-line{display:grid; gap:4px; padding:13px 0; border-top:1px solid var(--line)}
+.row-line:last-child{border-bottom:1px solid var(--line)}
 
 /* ---------- Boundary pairs ---------- */
-.pairs{display:grid; gap:clamp(14px,1.6vw,20px); grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:900px){.pairs{grid-template-columns:1fr}}
-.pair{display:grid; gap:16px; border-radius:var(--r-card); border:1px solid var(--line); overflow:hidden}
-.pair-top{padding:20px 24px 0}
-.pair-body{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); margin-top:4px}
+.pairs{display:grid; gap:14px; grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:960px){.pairs{grid-template-columns:1fr}}
+.pair{border:1px solid var(--line); border-radius:var(--r-card); overflow:hidden; background:var(--paper)}
+.pair-top{padding:16px 22px 10px}
+.pair-body{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line)}
 @media (max-width:560px){.pair-body{grid-template-columns:1fr}}
-.pair-cell{background:var(--surface-1); padding:18px 24px 22px; display:grid; gap:6px; align-content:start}
-.pair-cell.is-tgdp{background:var(--surface-2)}
+.pair-cell{background:var(--paper); padding:14px 22px 18px; display:grid; gap:5px; align-content:start}
+.pair-cell.is-tgdp{background:rgba(0,102,255,.05)}
 
-/* ---------- Horizontal pan ---------- */
-.pan-wrap{position:relative; overflow:hidden; padding:0; border:0}
-.pan-head{padding:0 var(--gutter); max-width:1400px; margin:0 auto 34px; width:100%}
-.pan-track{display:flex; gap:20px; padding:0 var(--gutter); will-change:transform}
-.pan-card{
-  flex:0 0 clamp(280px,26vw,380px); border:1px solid var(--line); border-radius:var(--r-card);
-  padding:28px; background:var(--surface-2); display:flex; flex-direction:column; gap:12px;
-  min-height:300px;
+/* ---------- Revenue architecture ---------- */
+.rev{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+@media (max-width:1100px){.rev{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.rev{grid-template-columns:1fr}}
+.rev-col{border:1px solid var(--line); border-radius:var(--r-card); background:var(--paper); padding:22px; display:flex; flex-direction:column; gap:12px}
+.rev-col .cap{height:4px; border-radius:2px; width:44px}
+.rev-col ul{display:grid; gap:9px; margin-top:2px}
+.rev-col li{font-size:13.5px; line-height:1.4; color:var(--body); padding-left:13px; position:relative}
+.rev-col li::before{content:""; position:absolute; left:0; top:8px; width:5px; height:1.5px; background:var(--muted)}
+.rev-col .foot{margin-top:auto; padding-top:14px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); line-height:1.45}
+
+/* ---------- Horizontal pan (SKU tiers) ---------- */
+.pan-head{padding:0 var(--gutter); max-width:1380px; margin:0 auto 28px; width:100%}
+.pan-track{display:flex; gap:16px; padding:0 var(--gutter); will-change:transform}
+.sku{
+  flex:0 0 clamp(260px,23vw,330px); border:1px solid var(--line); border-radius:var(--r-card);
+  background:var(--paper); padding:22px; display:flex; flex-direction:column; gap:10px; min-height:250px;
 }
-.pan-card .idx{font-size:11px; font-weight:700; color:var(--primary-lightest); font-variant-numeric:tabular-nums; letter-spacing:.08em}
-.pan-card .treat{margin-top:auto; padding-top:16px; border-top:1px solid var(--line); font-size:12.5px; color:var(--fg-3); line-height:1.45}
-
-/* ---------- Paths ---------- */
-.paths{display:grid; grid-template-columns:1fr 1fr; gap:clamp(18px,2.4vw,34px)}
-@media (max-width:900px){.paths{grid-template-columns:1fr}}
-.path{border:1px solid var(--line); border-radius:var(--r-card); padding:clamp(26px,3vw,40px); display:grid; gap:18px; align-content:start; position:relative; overflow:hidden}
-.path.is-b{background:var(--surface-2)}
-.path .letter{font-size:clamp(52px,7vw,104px); line-height:.85; font-weight:900; letter-spacing:-.06em; color:var(--primary); opacity:.9}
-.path ul{display:grid; gap:10px}
-.path li{display:grid; grid-template-columns:auto 1fr; gap:12px; font-size:14px; line-height:1.5; color:var(--fg-2)}
-.path li b{color:var(--primary-lightest); font-weight:700; font-variant-numeric:tabular-nums; font-size:12px; padding-top:2px}
-
-/* ---------- Clusters ---------- */
-.clusters{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.4vw,36px)}
-@media (max-width:900px){.clusters{grid-template-columns:1fr}}
-.cluster{display:grid; gap:14px; align-content:start}
-.cluster-head{display:flex; align-items:baseline; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--line)}
-.cluster ul{display:grid; gap:12px}
-.cluster li{font-size:14px; line-height:1.5; color:var(--fg-2)}
-.cluster li b{display:block; color:var(--fg); font-weight:600; font-size:14.5px; margin-bottom:2px}
-
-/* ---------- Destinations ---------- */
-.dest{display:grid; gap:0}
-.dest-row{
-  display:grid; grid-template-columns:56px minmax(0,1.1fr) minmax(0,1.4fr); gap:clamp(16px,3vw,44px);
-  align-items:baseline; padding:clamp(20px,2.4vw,30px) 0; border-bottom:1px solid var(--line-soft);
+.sku code{
+  font-family:SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; font-weight:600;
+  color:var(--p-darker); background:rgba(0,102,255,.07); padding:6px 9px; border-radius:var(--r-small);
+  display:block; word-break:break-word; line-height:1.35;
 }
-.dest-row:first-child{border-top:1px solid var(--line-soft)}
-@media (max-width:720px){.dest-row{grid-template-columns:38px 1fr; gap:14px}.dest-row .reach{grid-column:2}}
-.dest-row .rank{font-size:clamp(22px,2.4vw,34px); font-weight:900; color:var(--primary); letter-spacing:-.04em; font-variant-numeric:tabular-nums}
+.sku .tier{font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
+.sku .desc{font-size:13px; line-height:1.45; color:var(--body)}
+.sku .charge{margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:11.5px; font-weight:600; color:var(--ink)}
+@media (max-width:960px){
+  .pan-track{overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px}
+  .sku{scroll-snap-align:start; flex-basis:76vw; min-height:220px}
+}
 
-/* ---------- Approval matrix ---------- */
-.matrix{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(14px,1.6vw,20px)}
-@media (max-width:900px){.matrix{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.matrix{grid-template-columns:1fr}}
-.tier{border:1px solid var(--line); border-radius:var(--r-card); padding:24px; display:grid; gap:10px; align-content:start; background:var(--surface-2)}
-.tier.is-out{background:transparent; border-style:dashed}
-.tier .who{font-size:15px; font-weight:700; color:var(--fg)}
+/* ---------- Bars (ledger + build-up) ---------- */
+.bar-figure{display:grid; gap:10px}
+.bar-track{display:flex; height:56px; border-radius:var(--r-small); overflow:hidden; background:var(--line); gap:2px}
+.bar-seg{position:relative; display:flex; align-items:center; padding:0 14px; min-width:0; overflow:hidden}
+.bar-seg span{font-size:12px; font-weight:700; color:#fff; white-space:nowrap; font-variant-numeric:tabular-nums}
+.bar-seg.is-credit{
+  background-color:rgba(0,102,255,.16);
+  background-image:repeating-linear-gradient(45deg, rgba(0,102,255,.42) 0 3px, transparent 3px 8px);
+}
+.bar-seg.is-credit span{color:var(--p-darkest)}
+.bar-track.is-col{
+  flex-direction:column-reverse; height:clamp(260px,42vh,380px); width:100%;
+}
+.bar-track.is-col .bar-seg{
+  width:100%; align-items:flex-start; padding:9px 14px; flex-direction:column; justify-content:center; gap:2px;
+}
+.bar-track.is-col .bar-seg span{font-size:12px; line-height:1.25; white-space:nowrap}
+.bar-track.is-col .bar-seg .v{font-weight:800; font-size:13px}
+.bar-track.is-col .bar-seg[data-tight="1"] .lbl{display:none}
+.bar-track.is-col .bar-seg[data-tight="2"] span{display:none}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center}
+.legend i{width:12px; height:12px; border-radius:3px; display:inline-block; margin-right:7px; vertical-align:-1px}
+.legend span{font-size:12px; color:var(--body)}
+.legend .hatch{background-color:rgba(0,102,255,.16); background-image:repeating-linear-gradient(45deg, rgba(0,102,255,.42) 0 2px, transparent 2px 5px)}
+
+.ledger{display:grid; gap:clamp(20px,2.6vw,34px)}
+.ledger-case{display:grid; gap:14px; padding:22px 24px; border:1px solid var(--line); border-radius:var(--r-card); background:var(--paper)}
+.ledger-head{display:flex; flex-wrap:wrap; gap:8px 18px; align-items:baseline; justify-content:space-between}
+.ledger-figs{display:flex; flex-wrap:wrap; gap:22px 34px}
+.ledger-figs div{display:grid; gap:2px}
+.ledger-figs b{font-size:20px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums}
+.ledger-figs.on-net b{color:var(--p-darker)}
+
+/* ---------- Build-up ---------- */
+.build{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,300px); gap:clamp(22px,3vw,50px); align-items:center}
+@media (max-width:960px){.build{grid-template-columns:1fr}}
+.build-rows{display:grid}
+.build-row{display:grid; grid-template-columns:1fr auto; gap:16px; padding:12px 0; border-top:1px solid var(--line); align-items:baseline}
+.build-row:last-of-type{border-bottom:1px solid var(--line)}
+.build-row .lab{display:flex; align-items:baseline; gap:10px}
+.build-row .sw{width:10px; height:10px; border-radius:3px; flex:0 0 auto}
+.build-row .amt{font-size:15px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums}
+.build-row .type{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em}
+.build-total{display:grid; gap:6px; padding-top:16px}
 
 /* ---------- Sticky stack ---------- */
-.stack-head{margin-bottom:26px}
-.stack-card{
-  min-height:100dvh; display:flex; align-items:center; padding:0 var(--gutter);
-  /* position + z-index ladder (set in JS, one step per card) so the
-     card arriving always paints over the pinned card it replaces.
-     Pinning makes a card position:fixed, which would otherwise paint
-     above the in-flow card behind it. */
-  position:relative;
-}
+.stack-card{min-height:100dvh; display:flex; align-items:center; padding:0 var(--gutter); position:relative}
 .stack-card .inner{
-  width:100%; max-width:1400px; margin:0 auto; border:1px solid var(--line); border-radius:var(--r-card);
-  background:var(--surface-2); padding:clamp(28px,4vw,56px);
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,320px); gap:clamp(20px,3vw,48px); align-items:center;
+  width:100%; max-width:1380px; margin:0 auto; border:1px solid var(--line); border-radius:var(--r-card);
+  background:var(--paper); padding:clamp(26px,3.6vw,50px); box-shadow:var(--shadow);
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,300px); gap:clamp(18px,3vw,44px); align-items:center;
   position:relative; isolation:isolate;
 }
-/* An outgoing card recedes behind a scrim rather than by fading its
-   own opacity, which would make its background translucent and let the
-   card beneath show through. */
-.stack-card .inner::after{
-  content:""; position:absolute; inset:0; border-radius:inherit;
-  background:var(--surface-0); opacity:var(--dim,0); pointer-events:none;
+.stack-card .inner::after{content:""; position:absolute; inset:0; border-radius:inherit; background:var(--ground); opacity:var(--dim,0); pointer-events:none}
+@media (max-width:960px){.stack-card{min-height:auto; padding:0 var(--gutter) 16px}.stack-card .inner{grid-template-columns:1fr; gap:16px}}
+.stack-card .range{font-size:clamp(26px,3vw,44px); font-weight:900; letter-spacing:-.04em; color:var(--p-darker); font-variant-numeric:tabular-nums; line-height:1}
+
+/* ---------- Register (pinned scrub) ---------- */
+.reg-stage{position:relative; overflow:hidden; height:100dvh; display:flex; flex-direction:column; justify-content:center; padding:0 var(--gutter); background:var(--ground)}
+.reg-head{max-width:1380px; margin:0 auto 18px; width:100%; display:flex; flex-wrap:wrap; gap:10px 24px; align-items:baseline; justify-content:space-between}
+.reg-view{max-width:1380px; margin:0 auto; width:100%; height:62vh; overflow:hidden; position:relative; -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent); mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+.reg-track{will-change:transform}
+.reg-row{
+  display:grid; grid-template-columns:74px minmax(0,1.05fr) minmax(0,1.5fr) 104px; gap:clamp(10px,1.6vw,26px);
+  padding:11px 12px; border-radius:var(--r-small); align-items:baseline; transition:background-color .25s;
 }
-@media (max-width:900px){.stack-card .inner{grid-template-columns:1fr; gap:20px}}
-.stack-card .range{font-size:clamp(30px,3.4vw,50px); font-weight:900; letter-spacing:-.04em; color:var(--primary-lightest); font-variant-numeric:tabular-nums; line-height:1}
-
-/* ---------- Register ---------- */
-.reg{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(16px,2vw,28px); align-items:end}
-@media (max-width:900px){.reg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.reg-cell{display:grid; gap:10px; padding-top:22px; border-top:2px solid var(--line)}
-.reg-cell.is-lead{border-top-color:var(--primary)}
-.themes{display:flex; flex-wrap:wrap; gap:8px; margin-top:30px}
-.theme-chip{
-  border:1px solid var(--line); border-radius:var(--r-pill); padding:7px 14px;
-  font-size:12px; color:var(--fg-2); font-weight:400; display:flex; gap:8px; align-items:baseline;
+.reg-row .rid{font-family:SFMono-Regular,Menlo,Consolas,monospace; font-size:11.5px; font-weight:600; color:var(--p-darker)}
+.reg-row .rtopic{font-size:13.5px; font-weight:600; color:var(--ink)}
+.reg-row .rpos{font-size:13px; color:var(--body); line-height:1.4}
+.reg-row.is-live{
+  background:var(--paper); box-shadow:var(--shadow);
+  box-shadow:0 10px 30px rgba(16,28,47,.10), 0 5px 10px rgba(16,28,47,.05);
 }
-.theme-chip b{color:var(--fg-3); font-weight:700; font-size:10.5px; font-variant-numeric:tabular-nums}
-
-/* ---------- Open items ---------- */
-.open-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(24px,4vw,64px); align-items:start}
-@media (max-width:900px){.open-grid{grid-template-columns:1fr}}
-.open-list{display:grid; gap:0}
-.open-row{display:grid; grid-template-columns:26px 1fr; gap:16px; padding:15px 0; align-items:baseline}
-.open-row + .open-row{border-top:1px solid var(--line-soft)}
-.open-row .n{font-size:11px; font-weight:700; color:var(--primary-lightest); font-variant-numeric:tabular-nums}
-.open-row .who{font-size:12.5px; color:var(--fg-3); margin-top:3px}
-.seq{display:grid; gap:0; border:1px solid var(--line); border-radius:var(--r-card); overflow:hidden}
-.seq li{padding:16px 22px; font-size:14px; color:var(--fg-2); line-height:1.45; display:grid; grid-template-columns:22px 1fr; gap:14px}
-.seq li + li{border-top:1px solid var(--line-soft)}
-.seq li b{color:var(--primary-lightest); font-weight:700; font-size:11.5px; font-variant-numeric:tabular-nums; padding-top:2px}
-
-/* ---------- Closing ---------- */
-.close-quote{max-width:22ch}
-.footer-note{
-  margin-top:auto; padding-top:40px; display:flex; flex-wrap:wrap; gap:8px 24px;
-  font-size:12px; color:var(--fg-3); border-top:1px solid var(--line-soft);
+.reg-row.is-live .rid{color:var(--p-default)}
+.reg-row{position:relative}
+.reg-row.is-live::before{
+  content:""; position:absolute; left:0; top:6px; bottom:6px; width:3px;
+  border-radius:2px; background:var(--p-default);
+}
+@media (max-width:820px){
+  .reg-row{grid-template-columns:64px 1fr; gap:4px 12px}
+  .reg-row .rpos{grid-column:2}
+  .reg-row .rstat{grid-column:2}
 }
 
-/* ---------- Motion base state. Applied only once JS confirms it can
-     run, so a no-JS render shows every slide fully. ---------- */
+/* ---------- Matrix / clusters / dest ---------- */
+.grid4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+@media (max-width:960px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid4{grid-template-columns:1fr}}
+.grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2.4vw,32px)}
+@media (max-width:960px){.grid3{grid-template-columns:1fr}}
+.tier-card{border:1px solid var(--line); border-radius:var(--r-card); padding:20px; display:grid; gap:8px; align-content:start; background:var(--paper)}
+.tier-card.is-out{background:transparent; border-style:dashed}
+.cluster ul{display:grid; gap:11px; margin-top:12px}
+.cluster li{font-size:13.5px; line-height:1.45; color:var(--body)}
+.cluster li b{display:block; color:var(--ink); font-weight:600; font-size:14px; margin-bottom:1px}
+.cluster-head{padding-bottom:10px; border-bottom:2px solid var(--ink)}
+.dest-row{display:grid; grid-template-columns:44px minmax(0,1fr) minmax(0,1.3fr); gap:clamp(14px,2.6vw,38px); align-items:baseline; padding:clamp(16px,2vw,24px) 0; border-top:1px solid var(--line)}
+.dest-row:last-child{border-bottom:1px solid var(--line)}
+@media (max-width:720px){.dest-row{grid-template-columns:34px 1fr}.dest-row .reach{grid-column:2}}
+.dest-row .rank{font-size:clamp(20px,2.2vw,30px); font-weight:900; color:var(--p-default); letter-spacing:-.04em; font-variant-numeric:tabular-nums}
+
+/* ---------- PS split ---------- */
+.owners{display:grid; gap:10px}
+.owner-row{display:grid; grid-template-columns:minmax(0,1.3fr) 150px minmax(0,1.2fr); gap:clamp(12px,2vw,28px); padding:13px 16px; border-radius:var(--r-small); align-items:baseline; background:var(--paper); border:1px solid var(--line)}
+.owner-row.is-eng{background:rgba(0,102,255,.05)}
+@media (max-width:820px){.owner-row{grid-template-columns:1fr; gap:4px}}
+.owner-tag{font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--p-darker)}
+.owner-row.is-ps .owner-tag{color:var(--ink)}
+
+.seq{border:1px solid var(--line); border-radius:var(--r-card); overflow:hidden; background:var(--paper)}
+.seq li{padding:14px 20px; font-size:13.5px; color:var(--body); line-height:1.45; display:grid; grid-template-columns:20px 1fr; gap:13px}
+.seq li + li{border-top:1px solid var(--line)}
+.seq li b{color:var(--p-default); font-weight:700; font-size:11px; font-variant-numeric:tabular-nums; padding-top:2px}
+
+.open-row{display:grid; grid-template-columns:24px 1fr; gap:14px; padding:12px 0; border-top:1px solid var(--line); align-items:baseline}
+.open-row .n{font-size:11px; font-weight:700; color:var(--p-default); font-variant-numeric:tabular-nums}
+.open-row .who{font-size:12px; color:var(--muted); margin-top:2px}
+
+.footer-note{margin-top:auto; padding-top:30px; display:flex; flex-wrap:wrap; gap:6px 22px; font-size:11.5px; color:var(--muted); border-top:1px solid var(--line)}
+.themes{display:flex; flex-wrap:wrap; gap:7px}
+.theme-chip{border:1px solid var(--line); background:var(--paper); border-radius:var(--r-pill); padding:6px 13px; font-size:12px; color:var(--body); display:flex; gap:7px; align-items:baseline}
+.theme-chip b{color:var(--muted); font-weight:700; font-size:10px; font-variant-numeric:tabular-nums}
+
+/* Two of the densest slides carry nine and eight rows respectively.
+   They get their own rhythm so each still lands on one screen. */
+#s13 .owners{gap:7px}
+#s13 .owner-row{padding:10px 15px}
+#s13 .owner-row .h-xs{font-size:14px}
+#s6 .rev-col{padding:18px; gap:10px}
+#s6 .rev-col ul{gap:8px}
+#s6 .rev-col li{font-size:13px}
+#s6 .rev-col .foot{padding-top:11px; font-size:11.5px}
+
+@media (min-width:961px) and (max-height:880px){
+  #s13 .owner-row{padding:8px 14px}
+  #s13 .owners{gap:6px}
+  #s6 .rev-col{padding:15px}
+  #s6 .rev-col li{font-size:12.5px}
+  #s18 .ledger-case{padding:18px 20px}
+  #s18 .bar-track{height:46px}
+}
+
+/* ---------- Motion base state ---------- */
 .js-on [data-anim="up"]{opacity:0}
 .js-on [data-anim="rule"]{transform:scaleX(0); transform-origin:left center}
-.js-on [data-anim="clip"] .mline > span{transform:translateY(105%)}
+.js-on [data-anim="clip"] .mline > span{transform:translateY(106%)}
 
-/* Mobile: the horizontal pan becomes a native swipe track. */
-@media (max-width:900px){
-  .pan-wrap{padding-left:0; padding-right:0}
-  .pan-track{
-    overflow-x:auto; scroll-snap-type:x mandatory;
-    -webkit-overflow-scrolling:touch; padding-bottom:8px;
-  }
-  .pan-card{scroll-snap-align:start; flex-basis:78vw; min-height:270px}
-  .stack-card{min-height:auto; padding:0 var(--gutter) 20px}
-}
-
-/* Short desktop viewports (a 1280x800 laptop, a projector): tighten
-   the vertical rhythm so a slide still lands on one screen. */
-@media (min-width:901px) and (max-height:880px){
-  .slide{padding-top:54px; padding-bottom:54px}
-  .pairs{gap:12px}
-  .pair-top{padding-top:16px}
-  .pair-cell{padding:14px 22px 18px}
-  .dest-row{padding:18px 0}
-  .open-row{padding:11px 0}
-  .seq li{padding:12px 20px}
-  .contrast-row{padding:11px 0}
-  .tier{padding:20px}
-  .footer-note{padding-top:26px}
-  .pan-card{min-height:250px; padding:22px}
-  .pan-head{margin-bottom:22px}
+@media (min-width:961px) and (max-height:880px){
+  .slide{padding-top:46px; padding-bottom:46px}
+  .pair-cell{padding:12px 20px 15px}
+  .dest-row{padding:14px 0}
+  .open-row{padding:9px 0}
+  .seq li{padding:11px 18px}
+  .row-line{padding:10px 0}
+  .sku{min-height:220px; padding:18px}
+  .rev-col{padding:18px}
+  .reg-view{height:58vh}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -333,26 +358,21 @@ main{margin-left:var(--rail)}
   <div class="rail-list" id="railList"></div>
   <div class="rail-progress"><i id="railProgress"></i></div>
 </nav>
-
-<div class="topbar">
-  <b>open<span>text</span></b>
-  <em id="topCount">1 / 14</em>
-  <div class="topbar-progress" id="topProgress"></div>
-</div>
+<div class="topbar"><b>open<span>text</span></b><em id="topCount">1 / 21</em><div class="topbar-progress" id="topProgress"></div></div>
 
 <main>
 
-<!-- 1 ============================================================== -->
-<section class="slide" id="s1" data-title="Title">
+<!-- 1 -->
+<section class="slide on-paper" id="s1" data-title="Title">
   <div class="slide-inner">
     <p class="eyebrow" data-anim="up">Internal decision record</p>
     <div class="title-grid">
       <div>
-        <h1 class="h-xl manifesto" data-anim="clip" style="max-width:none">
+        <h1 class="h-xl manifesto" data-anim="clip">
           <span class="mline"><span>Trading Grid</span></span>
           <span class="mline"><span>Data Platform</span></span>
         </h1>
-        <p class="lead" style="margin-top:26px" data-anim="up">Commercial packaging, pricing architecture, delivery model and governance.</p>
+        <p class="lead" style="margin-top:24px" data-anim="up">Commercial packaging, pricing architecture, delivery model and governance.</p>
       </div>
       <dl class="title-meta" data-anim="up">
         <div><dt>Purpose</dt><dd>Internal alignment and source material for leadership and enablement</dd></div>
@@ -364,316 +384,629 @@ main{margin-left:var(--rail)}
   </div>
 </section>
 
-<!-- 2 ============================================================== -->
-<section class="slide" id="s2" data-title="The recommendation">
+<!-- 2 -->
+<section class="slide on-deep" id="s2" data-title="The recommendation">
   <div class="slide-inner">
-    <div class="rule" style="margin-bottom:34px" data-anim="rule"></div>
+    <div class="rule" style="margin-bottom:30px" data-anim="rule"></div>
     <h2 class="h-lg manifesto" data-anim="clip">
       <span class="mline"><span>Launch TGDP as a</span></span>
       <span class="mline"><span>separately billed,</span></span>
-      <span class="mline"><span>value-added</span></span>
-      <span class="mline"><span>data service.</span></span>
+      <span class="mline"><span>value-added data service.</span></span>
     </h2>
-    <p class="lead" style="margin-top:32px" data-anim="up">Include the foundational EDI Payload Data Product in Core. Protect economics through required processing capacity. Grow recurring value through named intelligence products, automated delivery and client-funded custom products.</p>
+    <p class="lead" style="margin-top:28px; color:rgba(255,255,255,.74)" data-anim="up">Include the foundational EDI Payload Data Product in Core. Protect economics through required processing capacity. Grow recurring value through named intelligence products, automated delivery and client-funded custom products.</p>
   </div>
 </section>
 
-<!-- 3 ============================================================== -->
+<!-- 3 -->
 <section class="slide" id="s3" data-title="What it is, what it is not">
   <div class="slide-inner">
-    <div class="contrast" style="align-items:center">
+    <div class="split" style="align-items:center">
       <div>
         <h2 class="h-md" data-anim="up">TGDP will be commercialized as a distinct data-product business.</h2>
-        <p class="body" style="margin-top:22px; max-width:46ch" data-anim="up">The commercial model has one foundation and two practical buying paths. The foundation makes full EDI payload history usable for bulk analytics, reporting and AI, an access pattern that Trading Grid Insights and traditional EDI exchange mechanisms do not provide.</p>
+        <p class="body" style="margin-top:20px; max-width:46ch" data-anim="up">One foundation, two practical buying paths. The foundation makes full EDI payload history usable for bulk analytics, reporting and AI, an access pattern that Trading Grid Insights and traditional EDI exchange mechanisms do not provide.</p>
       </div>
-      <div class="contrast-col">
-        <div class="card-quiet" data-anim="up">
-          <p class="kicker" style="margin-bottom:12px">It is not</p>
-          <p class="h-sm">Absorbed into Trading Grid Enterprise Managed Services</p>
-          <p class="body-sm" style="margin-top:8px">Absorption is the named primary failure condition for the launch.</p>
-        </div>
-        <div class="card-quiet" data-anim="up">
-          <p class="kicker" style="margin-bottom:12px">It is not</p>
-          <p class="h-sm">Unlimited access to all Business Network data</p>
-          <p class="body-sm" style="margin-top:8px">Named products and capacity bands replace enterprise-wide catalog access.</p>
-        </div>
+      <div style="display:grid; gap:14px">
+        <div class="card-flat" data-anim="up"><p class="kicker" style="margin-bottom:10px">It is not</p><p class="h-sm">Absorbed into Trading Grid Enterprise Managed Services</p><p class="body-sm" style="margin-top:7px">Absorption is the named primary failure condition for the launch.</p></div>
+        <div class="card-flat" data-anim="up"><p class="kicker" style="margin-bottom:10px">It is not</p><p class="h-sm">Unlimited access to all Business Network data</p><p class="body-sm" style="margin-top:7px">Named products and capacity bands replace enterprise-wide catalog access.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 4 ============================================================== -->
-<section class="slide" id="s4" data-title="The product boundary">
+<!-- 4 -->
+<section class="slide on-paper" id="s4" data-title="The product boundary">
   <div class="slide-inner">
     <p class="eyebrow" data-anim="up">Product boundary</p>
-    <h2 class="h-md" style="max-width:24ch; margin-bottom:38px" data-anim="up">Operational transaction processing on one side. Analytical-scale consumption on the other.</h2>
+    <h2 class="h-md" style="max-width:24ch; margin-bottom:30px" data-anim="up">Operational transaction processing on one side. Analytical-scale consumption on the other.</h2>
     <div class="pairs">
-      <div class="pair" data-anim="up">
-        <div class="pair-top"><p class="kicker">Primary job</p></div>
-        <div class="pair-body">
-          <div class="pair-cell"><p class="body-sm">Trading Grid</p><p class="h-sm">Execute, monitor and investigate B2B transactions</p></div>
-          <div class="pair-cell is-tgdp"><p class="body-sm accent">TGDP</p><p class="h-sm">Govern and reuse transaction data at analytical scale</p></div>
-        </div>
-      </div>
-      <div class="pair" data-anim="up">
-        <div class="pair-top"><p class="kicker">Payload access</p></div>
-        <div class="pair-body">
-          <div class="pair-cell"><p class="body-sm">Trading Grid</p><p class="h-sm">Interactive review, UI limited to small result sets</p></div>
-          <div class="pair-cell is-tgdp"><p class="body-sm accent">TGDP</p><p class="h-sm">Full-payload cohort access and governed bulk export</p></div>
-        </div>
-      </div>
-      <div class="pair" data-anim="up">
-        <div class="pair-top"><p class="kicker">Agent access</p></div>
-        <div class="pair-body">
-          <div class="pair-cell"><p class="body-sm">Trading Grid</p><p class="h-sm">Metadata-oriented operational access</p></div>
-          <div class="pair-cell is-tgdp"><p class="body-sm accent">TGDP</p><p class="h-sm">Aviator exploration plus MCP access to entitled products</p></div>
-        </div>
-      </div>
-      <div class="pair" data-anim="up">
-        <div class="pair-top"><p class="kicker">External movement</p></div>
-        <div class="pair-body">
-          <div class="pair-cell"><p class="body-sm">Trading Grid</p><p class="h-sm">Transaction exchange through AS2, SFTP and other protocols</p></div>
-          <div class="pair-cell is-tgdp"><p class="body-sm accent">TGDP</p><p class="h-sm">Scheduled delivery to client-controlled storage</p></div>
-        </div>
-      </div>
+      <div class="pair" data-anim="up"><div class="pair-top"><p class="kicker">Primary job</p></div><div class="pair-body">
+        <div class="pair-cell"><p class="body-sm">Trading Grid</p><p class="h-xs">Execute, monitor and investigate B2B transactions</p></div>
+        <div class="pair-cell is-tgdp"><p class="body-sm accent">TGDP</p><p class="h-xs">Govern and reuse transaction data at analytical scale</p></div></div></div>
+      <div class="pair" data-anim="up"><div class="pair-top"><p class="kicker">Payload access</p></div><div class="pair-body">
+        <div class="pair-cell"><p class="body-sm">Trading Grid</p><p class="h-xs">Interactive review, UI limited to small result sets</p></div>
+        <div class="pair-cell is-tgdp"><p class="body-sm accent">TGDP</p><p class="h-xs">Full-payload cohort access and governed bulk export</p></div></div></div>
+      <div class="pair" data-anim="up"><div class="pair-top"><p class="kicker">Agent access</p></div><div class="pair-body">
+        <div class="pair-cell"><p class="body-sm">Trading Grid</p><p class="h-xs">Metadata-oriented operational access</p></div>
+        <div class="pair-cell is-tgdp"><p class="body-sm accent">TGDP</p><p class="h-xs">Aviator exploration plus MCP access to entitled products</p></div></div></div>
+      <div class="pair" data-anim="up"><div class="pair-top"><p class="kicker">External movement</p></div><div class="pair-body">
+        <div class="pair-cell"><p class="body-sm">Trading Grid</p><p class="h-xs">Exchange through AS2, SFTP and other B2B protocols</p></div>
+        <div class="pair-cell is-tgdp"><p class="body-sm accent">TGDP</p><p class="h-xs">Scheduled delivery to client-controlled storage</p></div></div></div>
     </div>
   </div>
 </section>
 
-<!-- 5 ============================================================== -->
+<!-- 5 -->
 <section class="slide" id="s5" data-title="AI economics">
   <div class="slide-inner">
-    <h2 class="h-lg" style="max-width:20ch; margin-bottom:16px" data-anim="up">Parse and model once. Reuse governed structures.</h2>
-    <p class="lead" style="margin-bottom:44px" data-anim="up">Raw EDI is expensive and unreliable as a repeated AI input. Clients pay OpenText for a reusable modeled data asset instead of repeatedly paying an AI runtime to rediscover the same structure.</p>
-    <div class="contrast">
-      <div class="contrast-col" data-pane="raw">
-        <div class="head"><span class="kicker">Raw-payload approach</span></div>
-        <div class="contrast-row"><p class="body">Repeatedly parse full transaction payloads</p></div>
-        <div class="contrast-row"><p class="body">High token and context-window consumption</p></div>
-        <div class="contrast-row"><p class="body">Every team rebuilds EDI interpretation</p></div>
-        <div class="contrast-row"><p class="body">Variable answers from ambiguous segments</p></div>
-        <div class="contrast-row"><p class="body">Client funds duplicate pipelines and prompts</p></div>
+    <h2 class="h-lg" style="max-width:20ch; margin-bottom:14px" data-anim="up">Parse and model once. Reuse governed structures.</h2>
+    <p class="lead" style="margin-bottom:34px" data-anim="up">Raw EDI is expensive and unreliable as a repeated AI input. Clients pay OpenText for a reusable modeled data asset instead of repeatedly paying an AI runtime to rediscover the same structure.</p>
+    <div class="split">
+      <div data-pane="raw">
+        <div class="cluster-head" style="border-bottom-color:var(--line)"><span class="kicker">Raw-payload approach</span></div>
+        <div class="rows" style="margin-top:4px">
+          <div class="row-line"><p class="body">Repeatedly parse full transaction payloads</p></div>
+          <div class="row-line"><p class="body">High token and context-window consumption</p></div>
+          <div class="row-line"><p class="body">Every team rebuilds EDI interpretation</p></div>
+          <div class="row-line"><p class="body">Variable answers from ambiguous segments</p></div>
+          <div class="row-line"><p class="body">Client funds duplicate pipelines and prompts</p></div>
+        </div>
       </div>
-      <div class="contrast-col" data-pane="modeled">
-        <div class="head"><span class="kicker accent">TGDP modeled-product approach</span></div>
-        <div class="contrast-row"><p class="body" style="color:var(--fg)">Parse and model once, reuse governed structures</p></div>
-        <div class="contrast-row"><p class="body" style="color:var(--fg)">Retrieve only relevant fields, cohorts and measures</p></div>
-        <div class="contrast-row"><p class="body" style="color:var(--fg)">Shared definitions and semantic consistency</p></div>
-        <div class="contrast-row"><p class="body" style="color:var(--fg)">Deterministic transformation before probabilistic reasoning</p></div>
-        <div class="contrast-row"><p class="body" style="color:var(--fg)">OpenText operates a reusable data contract</p></div>
+      <div data-pane="modeled">
+        <div class="cluster-head"><span class="kicker" style="color:var(--p-darker)">TGDP modeled-product approach</span></div>
+        <div class="rows" style="margin-top:4px">
+          <div class="row-line"><p class="body" style="color:var(--ink)">Parse and model once, reuse governed structures</p></div>
+          <div class="row-line"><p class="body" style="color:var(--ink)">Retrieve only relevant fields, cohorts and measures</p></div>
+          <div class="row-line"><p class="body" style="color:var(--ink)">Shared definitions and semantic consistency</p></div>
+          <div class="row-line"><p class="body" style="color:var(--ink)">Deterministic transformation before probabilistic reasoning</p></div>
+          <div class="row-line"><p class="body" style="color:var(--ink)">OpenText operates a reusable data contract</p></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 6 ============================================================== -->
-<section class="slide pan-wrap" id="s6" data-title="The commercial foundation" style="justify-content:center">
-  <div class="pan-head">
-    <p class="eyebrow" data-anim="up">Commercial foundation</p>
-    <h2 class="h-md" style="max-width:26ch" data-anim="up">Core, capacity, products, delivery and analytics appear as distinct commercial components.</h2>
-  </div>
-  <div class="pan-track" id="panTrack">
-    <article class="pan-card"><p class="idx">01</p><p class="h-sm">TGDP Core</p><p class="body-sm">Establishes the governed access and operating foundation.</p><p class="treat">Fixed subscription. Separately ordered and billed.</p></article>
-    <article class="pan-card"><p class="idx">02</p><p class="h-sm">TG Data Explorer with Aviator</p><p class="body-sm">Human and natural-language exploration of licensed products.</p><p class="treat">Included in Core. No separate Aviator SKU or credit charge.</p></article>
-    <article class="pan-card"><p class="idx">03</p><p class="h-sm">EDI Payload Data Product</p><p class="body-sm">Low-friction entry capability for eligible Trading Grid transactions.</p><p class="treat">Included with Core.</p></article>
-    <article class="pan-card"><p class="idx">04</p><p class="h-sm">Processing capacity</p><p class="body-sm">Aligns economics to data scale.</p><p class="treat">Separate required capacity-band SKU.</p></article>
-    <article class="pan-card"><p class="idx">05</p><p class="h-sm">Named intelligence products</p><p class="body-sm">Reusable outcome-ready semantics and models.</p><p class="treat">Separate recurring subscriptions.</p></article>
-    <article class="pan-card"><p class="idx">06</p><p class="h-sm">Delivery Services</p><p class="body-sm">Automates outbound movement to client-controlled storage.</p><p class="treat">Optional connector and delivery-volume charges.</p></article>
-    <article class="pan-card"><p class="idx">07</p><p class="h-sm">Decisions Intelligence</p><p class="body-sm">Optional visual analysis and authoring.</p><p class="treat">Viewer and creator subscription types.</p></article>
-    <article class="pan-card"><p class="idx">08</p><p class="h-sm">Extended retention</p><p class="body-sm">Governed analytical history beyond the included baseline.</p><p class="treat">Optional 3, 4, 5 or 7-year retention SKU.</p></article>
+<!-- 6 REVENUE ARCHITECTURE -->
+<section class="slide on-paper" id="s6" data-title="Revenue architecture">
+  <div class="slide-inner">
+    <p class="eyebrow" data-anim="up">Revenue architecture</p>
+    <h2 class="h-md" style="max-width:30ch; margin-bottom:12px" data-anim="up">Four charge behaviors. Every SKU belongs to exactly one.</h2>
+    <p class="body" style="max-width:60ch; margin-bottom:30px" data-anim="up">Recurring subscription is the revenue center. One-time work is Professional Services and activation. Usage protects economics at scale. The credit is an offset, never a discount buried in another agreement.</p>
+    <div class="rev">
+      <div class="rev-col" data-anim="up">
+        <div class="cap" style="background:var(--p-darkest)"></div>
+        <p class="h-sm">Recurring subscription</p>
+        <p class="body-sm">Annual product revenue. Renews, expands, carries price protection for the committed term.</p>
+        <ul>
+          <li>TGDP Core</li><li>Processing-capacity band</li><li>Named intelligence products</li>
+          <li>Custom data product, operated</li><li>Delivery connector, per destination</li>
+          <li>Extended retention, 3 to 7 years</li><li>Multi-region add-on</li>
+          <li>Decisions Intelligence viewer and creator seats</li>
+        </ul>
+        <p class="foot">Eligible by default for strategic credit offset.</p>
+      </div>
+      <div class="rev-col" data-anim="up">
+        <div class="cap" style="background:var(--p-darker)"></div>
+        <p class="h-sm">One time</p>
+        <p class="body-sm">Delivered work, recognized once. Fixed packages where repeatable, SOW where not.</p>
+        <ul>
+          <li>Standard activation package</li><li>Connector activation</li><li>Custom-product build engagement</li>
+          <li>Custom SSO provisioning</li><li>Transformation-map creation</li>
+          <li>Cross-reference initial load</li><li>Custom Looker and LookML build</li>
+        </ul>
+        <p class="foot">Excluded by default from credit eligibility.</p>
+      </div>
+      <div class="rev-col" data-anim="up">
+        <div class="cap" style="background:var(--p-default)"></div>
+        <p class="h-sm">Usage and variable</p>
+        <p class="body-sm">Metered against committed bands, invoiced monthly, visible on the usage statement.</p>
+        <ul>
+          <li>Processing overage, billed as the next capacity band</li>
+          <li>Delivery volume from the shared pool</li>
+          <li>Duplicate destinations, counted per destination</li>
+        </ul>
+        <p class="foot">Internal hops are never billable. Manual download never counts as delivery.</p>
+      </div>
+      <div class="rev-col" data-anim="up">
+        <div class="cap" style="background:var(--p-lighter)"></div>
+        <p class="h-sm">Offset</p>
+        <p class="body-sm">Not revenue and not a discount. A separately approved credit against named charges.</p>
+        <ul>
+          <li>Strategic enterprise credit lot</li>
+          <li>Applied monthly, earliest expiring first</li>
+          <li>Reported as gross, credit, and net separately</li>
+        </ul>
+        <p class="foot">Requires an approval ID before Deal Desk can issue it.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- 7 ============================================================== -->
-<section class="slide" id="s7" data-title="Two buying paths">
+<!-- 7 -->
+<section class="slide" id="s7" data-title="The commercial foundation">
   <div class="slide-inner">
-    <h2 class="h-md" style="margin-bottom:36px" data-anim="up">Two buying paths</h2>
-    <div class="paths">
-      <div class="path" data-anim="up">
-        <p class="letter">A</p>
-        <div>
-          <p class="h-sm" style="margin-bottom:8px">Standard foundation and named products</p>
-          <p class="body-sm">Applies when the required governed data or intelligence product already exists.</p>
-        </div>
+    <h2 class="h-md" style="max-width:26ch; margin-bottom:26px" data-anim="up">Core, capacity, products, delivery and analytics appear as distinct commercial components.</h2>
+    <div class="grid3">
+      <div class="cluster" data-anim="up">
+        <div class="cluster-head"><span class="kicker">Included in Core</span></div>
         <ul>
+          <li><b>TGDP Core</b>Governed access and operating foundation. Fixed subscription, separately ordered and billed.</li>
+          <li><b>TG Data Explorer with Aviator</b>Included in Core. No separate Aviator SKU or credit charge.</li>
+          <li><b>EDI Payload Data Product</b>Included with Core for eligible Trading Grid transactions.</li>
+        </ul>
+      </div>
+      <div class="cluster" data-anim="up">
+        <div class="cluster-head"><span class="kicker">Separately required or subscribed</span></div>
+        <ul>
+          <li><b>Processing capacity</b>Separate required capacity-band SKU. Aligns economics to data scale.</li>
+          <li><b>Named intelligence products</b>Separate recurring subscriptions.</li>
+          <li><b>Extended retention</b>Optional 3, 4, 5 or 7-year SKU, independent of contract term.</li>
+          <li><b>Decisions Intelligence</b>Viewer and creator subscription types.</li>
+        </ul>
+      </div>
+      <div class="cluster" data-anim="up">
+        <div class="cluster-head"><span class="kicker">Optional and delivered</span></div>
+        <ul>
+          <li><b>Delivery Services</b>Optional connector and delivery-volume charges.</li>
+          <li><b>SSO provisioning</b>Optional custom provisioning SKU.</li>
+          <li><b>Professional Services</b>Separate implementation packages or SOW.</li>
+          <li><b>Strategic deal credits</b>Executive-approved credit ledger. Gross, credit and net reported separately.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide on-paper" id="s8" data-title="Two buying paths">
+  <div class="slide-inner">
+    <h2 class="h-md" style="margin-bottom:28px" data-anim="up">Two buying paths</h2>
+    <div class="split">
+      <div class="card-flat" data-anim="up" style="display:grid; gap:14px; align-content:start">
+        <p style="font-size:clamp(40px,5vw,76px); line-height:.85; font-weight:900; letter-spacing:-.06em; color:var(--p-default)">A</p>
+        <div><p class="h-sm" style="margin-bottom:6px">Standard foundation and named products</p><p class="body-sm">Applies when the required governed data or intelligence product already exists.</p></div>
+        <ol class="seq" style="margin-top:4px">
           <li><b>01</b><span>Purchase TGDP Core, creating the governed access, security and catalog foundation</span></li>
           <li><b>02</b><span>Receive the EDI Payload Data Product within Core</span></li>
           <li><b>03</b><span>Select the required processing-capacity band</span></li>
-          <li><b>04</b><span>Add named intelligence products when OpenText-defined semantics are wanted</span></li>
+          <li><b>04</b><span>Add named intelligence products for OpenText-defined semantics</span></li>
           <li><b>05</b><span>Add Delivery Services or Decisions Intelligence as needed</span></li>
-        </ul>
+        </ol>
       </div>
-      <div class="path is-b" data-anim="up">
-        <p class="letter">B</p>
-        <div>
-          <p class="h-sm" style="margin-bottom:8px">Build, Subscribe, Scale</p>
-          <p class="body-sm">Applies when the required product or transformation does not yet exist.</p>
-        </div>
-        <ul>
+      <div class="card-flat" data-anim="up" style="display:grid; gap:14px; align-content:start">
+        <p style="font-size:clamp(40px,5vw,76px); line-height:.85; font-weight:900; letter-spacing:-.06em; color:var(--p-default)">B</p>
+        <div><p class="h-sm" style="margin-bottom:6px">Build, Subscribe, Scale</p><p class="body-sm">Applies when the required product or transformation does not yet exist.</p></div>
+        <ol class="seq" style="margin-top:4px">
           <li><b>01</b><span>Qualify the outcome, source availability, reuse potential and security constraints</span></li>
           <li><b>02</b><span>Establish the foundation through Core and a capacity band</span></li>
           <li><b>03</b><span>Execute a paid build engagement</span></li>
           <li><b>04</b><span>Activate the product and begin a recurring custom subscription</span></li>
           <li><b>05</b><span>Standardize reusable components when economically justified</span></li>
-        </ul>
+        </ol>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 8 ============================================================== -->
-<section class="slide" id="s8" data-title="Core entry package">
+<!-- 9 -->
+<section class="slide" id="s9" data-title="Core entry package">
   <div class="slide-inner">
-    <h2 class="h-md" style="max-width:22ch; margin-bottom:40px" data-anim="up">What a client receives for the price of Core.</h2>
-    <div class="clusters">
-      <div class="cluster" data-anim="up">
-        <div class="cluster-head"><span class="kicker">Access</span></div>
-        <ul>
-          <li><b>EDI full payloads</b>Governed transaction metadata for eligible, entitled Trading Grid transactions.</li>
-          <li><b>Asynchronous bulk downloads</b>Manual downloads stay included. Automation crosses into Delivery Services.</li>
-          <li><b>MCP for approved AI agents</b>No separate MCP license or request meter.</li>
-        </ul>
-      </div>
-      <div class="cluster" data-anim="up">
-        <div class="cluster-head"><span class="kicker">Exploration</span></div>
-        <ul>
-          <li><b>TG Data Explorer</b>Unlimited client users, with maximum export-size controls.</li>
-          <li><b>Aviator-assisted exploration</b>Natural-language query over entitled products only. Read-only, no separate SKU, seat charge or credit meter.</li>
-        </ul>
-      </div>
-      <div class="cluster" data-anim="up">
-        <div class="cluster-head"><span class="kicker">Operating</span></div>
-        <ul>
-          <li><b>Standard analytical history</b>Operational thresholds to be defined in the service description.</li>
-          <li><b>One production region</b>A second region uses a fixed add-on.</li>
-          <li><b>Shared test environment</b>Not a dedicated client production environment.</li>
-        </ul>
-      </div>
+    <h2 class="h-md" style="max-width:22ch; margin-bottom:30px" data-anim="up">What a client receives for the price of Core.</h2>
+    <div class="grid3">
+      <div class="cluster" data-anim="up"><div class="cluster-head"><span class="kicker">Access</span></div><ul>
+        <li><b>EDI full payloads</b>Governed transaction metadata for eligible, entitled Trading Grid transactions.</li>
+        <li><b>Asynchronous bulk downloads</b>Manual downloads stay included. Automation crosses into Delivery Services.</li>
+        <li><b>MCP for approved AI agents</b>No separate MCP license or request meter.</li></ul></div>
+      <div class="cluster" data-anim="up"><div class="cluster-head"><span class="kicker">Exploration</span></div><ul>
+        <li><b>TG Data Explorer</b>Unlimited client users, with maximum export-size controls.</li>
+        <li><b>Aviator-assisted exploration</b>Natural-language query over entitled products only. Read-only, no separate SKU, seat charge or credit meter.</li></ul></div>
+      <div class="cluster" data-anim="up"><div class="cluster-head"><span class="kicker">Operating</span></div><ul>
+        <li><b>Standard analytical history</b>Operational thresholds to be defined in the service description.</li>
+        <li><b>One production region</b>A second region uses a fixed add-on.</li>
+        <li><b>Shared test environment</b>Not a dedicated client production environment.</li></ul></div>
     </div>
   </div>
 </section>
 
-<!-- 9 ============================================================== -->
-<section class="slide" id="s9" data-title="Capacity and metering">
+<!-- 10 SKU TIERS -->
+<section class="slide on-paper" id="s10" data-title="SKU tiers" style="padding-left:0; padding-right:0">
+  <div class="pan-head">
+    <p class="eyebrow" data-anim="up">SKU architecture</p>
+    <h2 class="h-md" style="max-width:30ch" data-anim="up">Twenty-one directional SKUs across five tiers.</h2>
+    <p class="body-sm" style="margin-top:10px; max-width:64ch" data-anim="up">Names are directional and normalize to OpenText catalog conventions before launch.</p>
+  </div>
+  <div class="pan-track" id="panTrack">
+    <article class="sku"><p class="tier">Tier 1 · Platform</p><code>TGDP-CORE-[REGION]</code><p class="desc">Core platform, EDI payload foundation, TG Data Explorer and Aviator-assisted exploration.</p><p class="charge">Recurring · required</p></article>
+    <article class="sku"><p class="tier">Tier 1 · Platform</p><code>TGDP-PROCESSING-[BAND]</code><p class="desc">Required pooled processing capacity, metered on uncompressed logical data processed.</p><p class="charge">Recurring · required</p></article>
+    <article class="sku"><p class="tier">Tier 1 · Platform</p><code>TGDP-MULTIREGION</code><p class="desc">Fixed second-production-region add-on. Avoids a second full Core charge.</p><p class="charge">Recurring · optional</p></article>
+    <article class="sku"><p class="tier">Tier 2 · Data products</p><code>TGDP-DP-[PRODUCT-NAME]</code><p class="desc">Named intelligence or standard derived product.</p><p class="charge">Recurring · optional</p></article>
+    <article class="sku"><p class="tier">Tier 2 · Data products</p><code>TGDP-DP-CUSTOM-[CLIENT/PRODUCT]</code><p class="desc">Recurring operation of a client-funded custom data product.</p><p class="charge">Recurring · optional</p></article>
+    <article class="sku"><p class="tier">Tier 2 · Data products</p><code>TGDP-RETENTION-[3Y/4Y/5Y/7Y]</code><p class="desc">Extended governed analytical-history entitlement, independent of contract term.</p><p class="charge">Recurring · optional</p></article>
+    <article class="sku"><p class="tier">Tier 3 · Delivery</p><code>TGDP-DELIVERY-CONNECTOR-[DESTINATION]</code><p class="desc">Recurring production connector, charged per destination.</p><p class="charge">Recurring · optional</p></article>
+    <article class="sku"><p class="tier">Tier 3 · Delivery</p><code>TGDP-DELIVERY-VOLUME-[BAND]</code><p class="desc">Shared external delivery capacity pool. Metered independently of processing.</p><p class="charge">Usage · optional</p></article>
+    <article class="sku"><p class="tier">Tier 3 · Delivery</p><code>TGDP-SSO-PROVISIONING-[IDP/ENV]</code><p class="desc">Custom enterprise identity-provider provisioning, scoped by provider and environment.</p><p class="charge">One time · optional</p></article>
+    <article class="sku"><p class="tier">Tier 4 · Analytics</p><code>TGDI-VIEWER</code><p class="desc">Decisions Intelligence viewer entitlement. Consumes governed dashboards and reports.</p><p class="charge">Recurring · per seat</p></article>
+    <article class="sku"><p class="tier">Tier 4 · Analytics</p><code>TGDI-CREATOR</code><p class="desc">Decisions Intelligence creator entitlement. Authors and modifies analytical content.</p><p class="charge">Recurring · per seat</p></article>
+    <article class="sku"><p class="tier">Tier 5 · Services</p><code>TGDP-PS-ACTIVATION</code><p class="desc">Standard activation package. Monetizes governed implementation responsibility.</p><p class="charge">One time · fixed</p></article>
+    <article class="sku"><p class="tier">Tier 5 · Services</p><code>TGDP-PS-CUSTOM-SOW</code><p class="desc">Custom design, transformation and configuration.</p><p class="charge">One time · SOW</p></article>
+    <article class="sku"><p class="tier">Tier 5 · Services</p><code>TGDP-PS-TRANSFORM-[TXN-BAND]</code><p class="desc">PS transformation, backfill or remediation by transaction tranche.</p><p class="charge">One time · banded</p></article>
+    <article class="sku"><p class="tier">Tier 5 · Services</p><code>TGDP-PS-MAP-CREATE-[COMPLEXITY]</code><p class="desc">Transformation-map design, build and validation.</p><p class="charge">One time · per map</p></article>
+    <article class="sku"><p class="tier">Tier 5 · Services</p><code>TGDP-PS-MAP-UPDATE</code><p class="desc">Paid transformation-map revision after activation.</p><p class="charge">One time · change unit</p></article>
+    <article class="sku"><p class="tier">Tier 5 · Services</p><code>TGDP-PS-XREF-LOAD-[BAND]</code><p class="desc">Initial cross-reference preparation and controlled load.</p><p class="charge">One time · banded</p></article>
+    <article class="sku"><p class="tier">Tier 5 · Services</p><code>TGDP-PS-XREF-UPDATE-[BAND]</code><p class="desc">Cross-reference data update batch.</p><p class="charge">One time · change unit</p></article>
+    <article class="sku"><p class="tier">Tier 5 · Services</p><code>TGDP-PS-LOOKER-DASHBOARD</code><p class="desc">Custom Looker dashboard or dashboard package, by complexity.</p><p class="charge">One time · per asset</p></article>
+    <article class="sku"><p class="tier">Tier 5 · Services</p><code>TGDP-PS-LOOKML-MODEL</code><p class="desc">Custom LookML model, Explore or semantic package.</p><p class="charge">One time · per asset</p></article>
+    <article class="sku"><p class="tier">Offset</p><code>TGDP-STRATEGIC-CREDIT-[APPROVAL-ID]</code><p class="desc">Executive-approved credit lot applied to eligible TGDP charges. Reported separately from gross value.</p><p class="charge">Offset · approval required</p></article>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" id="s11" data-title="Capacity and metering">
   <div class="slide-inner">
-    <div class="contrast" style="align-items:center">
+    <div class="split" style="align-items:center">
       <div>
-        <p class="kicker" style="margin-bottom:18px">The processing unit</p>
+        <p class="kicker" style="margin-bottom:14px">The processing unit</p>
         <h2 class="h-lg" style="max-width:14ch" data-anim="up">Uncompressed logical data processed.</h2>
-        <p class="body" style="margin-top:24px; max-width:44ch" data-anim="up">Capacity is a separate required SKU rather than a hidden allowance inside each product. It protects platform economics while keeping named-product pricing understandable.</p>
+        <p class="body" style="margin-top:20px; max-width:44ch" data-anim="up">A separate required SKU rather than a hidden allowance inside each product. It protects platform economics while keeping named-product pricing understandable.</p>
       </div>
-      <div class="contrast-col">
-        <div class="contrast-row" data-anim="up" style="padding-top:0"><p class="kicker">Pool boundary</p><p class="h-sm">Pooled across all licensed data products</p></div>
-        <div class="contrast-row" data-anim="up"><p class="kicker">Band selection</p><p class="h-sm">Client selects a committed band on forecast</p></div>
-        <div class="contrast-row" data-anim="up"><p class="kicker">Overage behavior</p><p class="h-sm">Move to and bill the next capacity band, monthly</p></div>
-        <div class="contrast-row" data-anim="up"><p class="kicker">Internal hops</p><p class="h-sm">Never billable. Architecture stays commercially invisible.</p></div>
+      <div class="rows">
+        <div class="row-line" data-anim="up"><p class="kicker">Pool boundary</p><p class="h-xs">Pooled across all licensed data products</p></div>
+        <div class="row-line" data-anim="up"><p class="kicker">Band selection</p><p class="h-xs">Client selects a committed band on forecast</p></div>
+        <div class="row-line" data-anim="up"><p class="kicker">Overage behavior</p><p class="h-xs">Move to and bill the next capacity band, monthly</p></div>
+        <div class="row-line" data-anim="up"><p class="kicker">Internal hops</p><p class="h-xs">Never billable. Architecture stays commercially invisible.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 10 ============================================================= -->
-<section class="slide" id="s10" data-title="Delivery Services">
+<!-- 12 -->
+<section class="slide on-paper" id="s12" data-title="Delivery Services">
   <div class="slide-inner">
-    <p class="eyebrow" data-anim="up">Delivery Services</p>
-    <h2 class="h-md" style="max-width:28ch; margin-bottom:14px" data-anim="up">Manual download is included. Scheduled, automated movement is the paid boundary.</h2>
-    <p class="body" style="max-width:52ch; margin-bottom:38px" data-anim="up">TGDP delivers to client-controlled storage or OpenText MFTaaS. The client owns downstream warehouse and application ingestion.</p>
-    <div class="dest">
-      <div class="dest-row" data-anim="up"><span class="rank">1</span><p class="h-sm">Google Cloud Storage</p><p class="body-sm reach">BigQuery, BigLake, Databricks and Snowflake on GCP</p></div>
-      <div class="dest-row" data-anim="up"><span class="rank">2</span><p class="h-sm">OpenText Trading Grid MFTaaS</p><p class="body-sm reach">Clients without a hyperscaler or with established managed file transfer</p></div>
-      <div class="dest-row" data-anim="up"><span class="rank">3</span><p class="h-sm">Azure Data Lake Storage Gen2</p><p class="body-sm reach">Fabric, Synapse, Databricks and Snowflake on Azure</p></div>
-      <div class="dest-row" data-anim="up"><span class="rank">4</span><p class="h-sm">Amazon S3</p><p class="body-sm reach">Redshift, Databricks, Snowflake and AWS analytics</p></div>
+    <h2 class="h-md" style="max-width:28ch; margin-bottom:12px" data-anim="up">Manual download is included. Scheduled, automated movement is the paid boundary.</h2>
+    <p class="body" style="max-width:52ch; margin-bottom:26px" data-anim="up">TGDP delivers to client-controlled storage or OpenText MFTaaS. The client owns downstream warehouse and application ingestion.</p>
+    <div>
+      <div class="dest-row" data-anim="up"><span class="rank">1</span><p class="h-xs">Google Cloud Storage</p><p class="body-sm reach">BigQuery, BigLake, Databricks and Snowflake on GCP</p></div>
+      <div class="dest-row" data-anim="up"><span class="rank">2</span><p class="h-xs">OpenText Trading Grid MFTaaS</p><p class="body-sm reach">Clients without a hyperscaler or with established managed file transfer</p></div>
+      <div class="dest-row" data-anim="up"><span class="rank">3</span><p class="h-xs">Azure Data Lake Storage Gen2</p><p class="body-sm reach">Fabric, Synapse, Databricks and Snowflake on Azure</p></div>
+      <div class="dest-row" data-anim="up"><span class="rank">4</span><p class="h-xs">Amazon S3</p><p class="body-sm reach">Redshift, Databricks, Snowflake and AWS analytics</p></div>
     </div>
   </div>
 </section>
 
-<!-- 11 ============================================================= -->
-<section class="slide" id="s11" data-title="Strategic credits">
+<!-- 13 PROFESSIONAL SERVICES -->
+<section class="slide" id="s13" data-title="What Professional Services does">
   <div class="slide-inner">
-    <h2 class="h-lg" style="max-width:16ch; margin-bottom:20px" data-anim="up">Credit the charge. Do not erase the product.</h2>
-    <p class="lead" style="margin-bottom:42px" data-anim="up">TGDP stays named and priced at its approved selling value. A separate credit offsets eligible monthly charges. Approval authority is set by cumulative TGDP credit requested, not by the headline value of the surrounding agreement.</p>
-    <div class="matrix">
-      <div class="tier" data-anim="up"><p class="kicker">Up to</p><p class="stat-sm">$2M</p><p class="who">SLT-3 or higher</p></div>
-      <div class="tier" data-anim="up"><p class="kicker">Above $2M through</p><p class="stat-sm">$5M</p><p class="who">ELT-2 or higher</p></div>
-      <div class="tier" data-anim="up"><p class="kicker">Above $5M through</p><p class="stat-sm">$10M</p><p class="who">CEO, the maximum authority under this policy</p></div>
-      <div class="tier is-out" data-anim="up"><p class="kicker">Above</p><p class="stat-sm">$10M</p><p class="who">Outside policy</p><p class="body-sm">Requires a separately established corporate or Board-level path.</p></div>
+    <p class="eyebrow" data-anim="up">Operating model</p>
+    <h2 class="h-md" style="max-width:32ch; margin-bottom:12px" data-anim="up">Engineering owns the standard product. Professional Services owns the client.</h2>
+    <p class="body" style="max-width:62ch; margin-bottom:12px" data-anim="up">The split exists to keep Product Engineering from becoming a project organization. Every layer below names one accountable owner and one commercial treatment.</p>
+    <div class="owners">
+      <div class="owner-row is-eng" data-anim="up"><p class="h-xs">Source ingestion pipeline</p><p class="owner-tag">Product Engineering</p><p class="body-sm">Standard platform investment or identified build funding</p></div>
+      <div class="owner-row is-eng" data-anim="up"><p class="h-xs">Initial bronze layer</p><p class="owner-tag">Product Engineering</p><p class="body-sm">Engineering-owned standard foundation</p></div>
+      <div class="owner-row is-eng" data-anim="up"><p class="h-xs">Standard governed and outcome-ready layer</p><p class="owner-tag">Product Engineering</p><p class="body-sm">Productized and supported as a catalog capability</p></div>
+      <div class="owner-row is-ps" data-anim="up"><p class="h-xs">Client-specific transformations and rules</p><p class="owner-tag">Professional Services</p><p class="body-sm">Paid SOW or fixed package</p></div>
+      <div class="owner-row is-ps" data-anim="up"><p class="h-xs">Cross-reference data preparation</p><p class="owner-tag">Professional Services</p><p class="body-sm">Paid initial load or update package</p></div>
+      <div class="owner-row is-ps" data-anim="up"><p class="h-xs">Custom Looker dashboards and LookML models</p><p class="owner-tag">Professional Services</p><p class="body-sm">Paid analytical-content workstream</p></div>
+      <div class="owner-row is-ps" data-anim="up"><p class="h-xs">Client-facing activation and configuration</p><p class="owner-tag">Professional Services</p><p class="body-sm">Standard activation package</p></div>
+      <div class="owner-row is-ps" data-anim="up"><p class="h-xs">Post-launch client-specific changes</p><p class="owner-tag">Professional Services</p><p class="body-sm">Paid change request</p></div>
+      <div class="owner-row" data-anim="up" style="background:rgba(0,102,255,.05)"><p class="h-xs">Recurring operation of a custom product</p><p class="owner-tag">TGDP Product and Operations</p><p class="body-sm">Custom recurring subscription</p></div>
     </div>
-    <p class="body-sm" style="margin-top:26px; max-width:70ch" data-anim="up">Measured across the full client organization, parent opportunity, contract term, affiliates and amendments. Requests may not be split, staged or annualized to reach a lower tier. No approval authority exists below SLT-3.</p>
   </div>
 </section>
 
-<!-- 12 sticky stack ================================================ -->
-<section class="slide" id="s12" data-title="Price hypotheses" style="min-height:auto; padding-bottom:0; border-bottom:0">
-  <div class="slide-inner stack-head">
+<!-- 14 PS RATE CARD -->
+<section class="slide on-paper" id="s14" data-title="PS rate card">
+  <div class="slide-inner">
+    <h2 class="h-md" style="max-width:30ch; margin-bottom:12px" data-anim="up">The rate card exposes repeatable charge units, not one bespoke SOW.</h2>
+    <p class="body" style="max-width:64ch; margin-bottom:24px" data-anim="up">Transaction-based charges apply only to the population Professional Services actually transforms. They do not duplicate the TGDP processing-capacity meter for normal platform operation.</p>
+    <div class="rows">
+      <div class="row-line" data-anim="up" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr); display:grid; gap:clamp(12px,2vw,30px)">
+        <p class="kicker">PS service</p><p class="kicker">Charge unit</p><p class="kicker">Boundary</p></div>
+      <div class="row-line" data-anim="up" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr); display:grid; gap:clamp(12px,2vw,30px)">
+        <p class="h-xs">Transaction transformation and backfill</p><p class="body-sm">Tiered bands of transactions touched by PS and processed through transformation maps</p><p class="body-sm">Implementation, historical conversion or remediation cohort only</p></div>
+      <div class="row-line" data-anim="up" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr); display:grid; gap:clamp(12px,2vw,30px)">
+        <p class="h-xs">Transformation-map creation</p><p class="body-sm">Per map and complexity tier</p><p class="body-sm">Includes design, build, test and acceptance</p></div>
+      <div class="row-line" data-anim="up" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr); display:grid; gap:clamp(12px,2vw,30px)">
+        <p class="h-xs">Transformation-map update</p><p class="body-sm">Per map change or version</p><p class="body-sm">Paid change request after activation</p></div>
+      <div class="row-line" data-anim="up" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr); display:grid; gap:clamp(12px,2vw,30px)">
+        <p class="h-xs">Cross-reference initial load</p><p class="body-sm">Per dataset and record-volume band</p><p class="body-sm">Includes validation, normalization and controlled load</p></div>
+      <div class="row-line" data-anim="up" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr); display:grid; gap:clamp(12px,2vw,30px)">
+        <p class="h-xs">Cross-reference update</p><p class="body-sm">Per change batch or record-volume band</p><p class="body-sm">Paid maintenance request, excludes standard platform corrections</p></div>
+      <div class="row-line" data-anim="up" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr); display:grid; gap:clamp(12px,2vw,30px)">
+        <p class="h-xs">Custom Looker dashboard</p><p class="body-sm">Per dashboard or package, by complexity</p><p class="body-sm">Client-specific visual content outside the standard catalog</p></div>
+      <div class="row-line" data-anim="up" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr); display:grid; gap:clamp(12px,2vw,30px)">
+        <p class="h-xs">Custom LookML model or Explore</p><p class="body-sm">Per model, Explore or semantic package</p><p class="body-sm">Client-specific measures, dimensions, joins and governance</p></div>
+      <div class="row-line" data-anim="up" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr); display:grid; gap:clamp(12px,2vw,30px)">
+        <p class="h-xs">Custom SSO provisioning</p><p class="body-sm">Per identity provider and environment</p><p class="body-sm">Provisioning, claims mapping, validation and handoff</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 DEAL BUILD-UP -->
+<section class="slide" id="s15" data-title="Worked entry configuration">
+  <div class="slide-inner">
+    <p class="eyebrow" data-anim="up">Illustrative, built from published ranges</p>
+    <h2 class="h-md" style="max-width:28ch; margin-bottom:12px" data-anim="up">A standard entry configuration, priced at both ends of the range.</h2>
+    <p class="body" style="max-width:64ch; margin-bottom:26px" data-anim="up">Core plus a required capacity band plus one delivery destination. Every figure is an endpoint of a published planning range, not an approved list price.</p>
+    <div class="build">
+      <div class="build-rows" id="buildRows">
+        <div class="build-row" data-build="0" data-low="50" data-high="100">
+          <div class="lab"><span class="sw" style="background:#00008B"></span><div><p class="h-xs">TGDP Core</p><p class="type">Recurring</p></div></div>
+          <p class="amt"><span class="num" data-amt>$50K</span></p></div>
+        <div class="build-row" data-build="1" data-low="12" data-high="120">
+          <div class="lab"><span class="sw" style="background:#0033CF"></span><div><p class="h-xs">Processing-capacity band</p><p class="type">Recurring</p></div></div>
+          <p class="amt"><span class="num" data-amt>$12K</span></p></div>
+        <div class="build-row" data-build="2" data-low="10" data-high="25">
+          <div class="lab"><span class="sw" style="background:#0066FF"></span><div><p class="h-xs">Delivery connector subscription</p><p class="type">Recurring, per destination</p></div></div>
+          <p class="amt"><span class="num" data-amt>$10K</span></p></div>
+        <div class="build-row" data-build="3" data-low="10" data-high="25">
+          <div class="lab"><span class="sw" style="background:#3385FF"></span><div><p class="h-xs">Connector activation</p><p class="type">One time</p></div></div>
+          <p class="amt"><span class="num" data-amt>$10K</span></p></div>
+        <div class="build-total">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:16px">
+            <p class="kicker">Year one, low end</p><p class="stat-sm num" id="buildTotal">$82K</p></div>
+          <p class="body-sm">Recurring <span class="num" id="buildRec">$72K</span> plus one time <span class="num" id="buildOne">$10K</span>. Adding one named intelligence product raises recurring by $25K to $50K.</p>
+        </div>
+      </div>
+      <div class="bar-figure" data-anim="up">
+        <div class="bar-track is-col" id="buildBar" role="img" aria-label="Stacked column of the entry configuration by component">
+          <div class="bar-seg" data-seg="0" style="background:#00008B"><span class="lbl">Core</span><span class="v" data-segv>$50K</span></div>
+          <div class="bar-seg" data-seg="1" style="background:#0033CF"><span class="lbl">Capacity</span><span class="v" data-segv>$12K</span></div>
+          <div class="bar-seg" data-seg="2" style="background:#0066FF"><span class="lbl">Connector</span><span class="v" data-segv>$10K</span></div>
+          <div class="bar-seg" data-seg="3" style="background:#3385FF"><span class="lbl">Activation</span><span class="v" data-segv>$10K</span></div>
+        </div>
+        <p class="body-sm">Scroll to move from the low end of every published range to the high end. At the high end the same configuration reaches <span class="num" style="color:var(--ink); font-weight:700">$270K</span>, and capacity overtakes Core as the largest line.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 PRICE HYPOTHESES head -->
+<section class="slide on-paper" id="s16" data-title="Price hypotheses" style="min-height:auto; padding-bottom:30px">
+  <div class="slide-inner">
     <p class="eyebrow" data-anim="up">Illustrative, not approved</p>
-    <h2 class="h-md" style="max-width:26ch" data-anim="up">Planning hypotheses for internal modeling. Finance, Deal Desk and Product must validate before publication.</h2>
+    <h2 class="h-md" style="max-width:28ch" data-anim="up">Planning hypotheses for internal modeling. Finance, Deal Desk and Product must validate before publication.</h2>
   </div>
 </section>
 <div id="stackWrap">
   <div class="stack-card"><div class="inner">
-    <div><p class="kicker" style="margin-bottom:14px">Foundation</p><p class="h-md">TGDP Core</p><p class="body" style="margin-top:14px; max-width:48ch">Governed platform, payload foundation, TG Data Explorer and included Aviator-assisted exploration.</p></div>
-    <div><p class="range">$50K to $100K</p></div>
-  </div></div>
+    <div><p class="kicker" style="margin-bottom:12px">Platform foundation</p><p class="h-md">TGDP Core</p><p class="body" style="margin-top:12px; max-width:48ch">Governed platform, payload foundation, TG Data Explorer and included Aviator-assisted exploration.</p></div>
+    <div><p class="range">$50K to $100K</p><p class="body-sm" style="margin-top:8px">Recurring</p></div></div></div>
   <div class="stack-card"><div class="inner">
-    <div><p class="kicker" style="margin-bottom:14px">Recurring product</p><p class="h-md">Standard intelligence data product</p><p class="body" style="margin-top:14px; max-width:48ch">Each named reusable transformation or outcome model.</p></div>
-    <div><p class="range">$25K to $50K+</p></div>
-  </div></div>
+    <div><p class="kicker" style="margin-bottom:12px">Recurring product</p><p class="h-md">Standard intelligence data product</p><p class="body" style="margin-top:12px; max-width:48ch">Each named reusable transformation or outcome model.</p></div>
+    <div><p class="range">$25K to $50K+</p><p class="body-sm" style="margin-top:8px">Recurring, each</p></div></div></div>
   <div class="stack-card"><div class="inner">
-    <div><p class="kicker" style="margin-bottom:14px">Economic protection</p><p class="h-md">Processing-capacity band</p><p class="body" style="margin-top:14px; max-width:48ch">Scale-based protection, pooled across licensed products.</p></div>
-    <div><p class="range">$12K to $120K+</p></div>
-  </div></div>
+    <div><p class="kicker" style="margin-bottom:12px">Economic protection</p><p class="h-md">Processing-capacity band</p><p class="body" style="margin-top:12px; max-width:48ch">Pooled across licensed products. The widest range in the model, and the main scale lever.</p></div>
+    <div><p class="range">$12K to $120K+</p><p class="body-sm" style="margin-top:8px">Recurring, required</p></div></div></div>
   <div class="stack-card"><div class="inner">
-    <div><p class="kicker" style="margin-bottom:14px">Client-funded build</p><p class="h-md">Custom-product build</p><p class="body" style="margin-top:14px; max-width:48ch">One-time discovery, design, transformation and configuration. Recurring custom operation runs $50K to $200K+.</p></div>
-    <div><p class="range">$75K to $300K+</p></div>
-  </div></div>
+    <div><p class="kicker" style="margin-bottom:12px">Delivery</p><p class="h-md">Connector subscription and activation</p><p class="body" style="margin-top:12px; max-width:48ch">Per production destination, plus a one-time standard setup, security and validation charge.</p></div>
+    <div><p class="range">$10K to $25K</p><p class="body-sm" style="margin-top:8px">Recurring, plus $10K to $25K one time</p></div></div></div>
+  <div class="stack-card"><div class="inner">
+    <div><p class="kicker" style="margin-bottom:12px">Client-funded build</p><p class="h-md">Custom-product build</p><p class="body" style="margin-top:12px; max-width:48ch">One-time discovery, design, transformation and configuration.</p></div>
+    <div><p class="range">$75K to $300K+</p><p class="body-sm" style="margin-top:8px">One time, then $50K to $200K+ recurring</p></div></div></div>
+  <div class="stack-card"><div class="inner">
+    <div><p class="kicker" style="margin-bottom:12px">Add-ons</p><p class="h-md">Multi-region and enhanced availability</p><p class="body" style="margin-top:12px; max-width:48ch">A fixed second-region add-on, and a premium availability tier priced as a percentage of Core.</p></div>
+    <div><p class="range">$25K to $40K</p><p class="body-sm" style="margin-top:8px">Plus a 15% to 20% Core premium for enhanced availability</p></div></div></div>
 </div>
 
-<!-- 13 ============================================================= -->
-<section class="slide" id="s13" data-title="Decision register">
+<!-- 17 STRATEGIC CREDITS -->
+<section class="slide on-deep" id="s17" data-title="Strategic credits">
   <div class="slide-inner">
-    <h2 class="h-md" style="max-width:24ch; margin-bottom:44px" data-anim="up">The register state at this baseline.</h2>
-    <div class="reg">
-      <div class="reg-cell is-lead"><p class="stat" data-count="90">90</p><p class="kicker">Decisions recorded</p></div>
-      <div class="reg-cell"><p class="stat" data-count="84">84</p><span class="pill confirmed" style="justify-self:start">Confirmed</span></div>
-      <div class="reg-cell"><p class="stat" data-count="5">5</p><span class="pill working" style="justify-self:start">Working</span></div>
-      <div class="reg-cell"><p class="stat" data-count="1">1</p><span class="pill open" style="justify-self:start">Open</span></div>
+    <h2 class="h-lg manifesto" style="max-width:16ch; margin-bottom:18px" data-anim="clip">
+      <span class="mline"><span>Credit the charge.</span></span>
+      <span class="mline"><span>Do not erase</span></span>
+      <span class="mline"><span>the product.</span></span>
+    </h2>
+    <p class="lead" style="margin-bottom:34px; color:rgba(255,255,255,.74)" data-anim="up">TGDP stays named and priced at its approved selling value. A separate credit offsets eligible monthly charges. Approval authority is set by cumulative TGDP credit requested, not by the headline value of the surrounding agreement.</p>
+    <div class="grid4">
+      <div class="tier-card" data-anim="up" style="background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.16)"><p class="kicker">Up to</p><p class="stat-sm" style="color:#fff">$2M</p><p class="h-xs" style="color:#fff">SLT-3 or higher</p></div>
+      <div class="tier-card" data-anim="up" style="background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.16)"><p class="kicker">Above $2M through</p><p class="stat-sm" style="color:#fff">$5M</p><p class="h-xs" style="color:#fff">ELT-2 or higher</p></div>
+      <div class="tier-card" data-anim="up" style="background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.16)"><p class="kicker">Above $5M through</p><p class="stat-sm" style="color:#fff">$10M</p><p class="h-xs" style="color:#fff">CEO, the maximum authority under this policy</p></div>
+      <div class="tier-card is-out" data-anim="up" style="border-color:rgba(255,255,255,.28)"><p class="kicker">Above</p><p class="stat-sm" style="color:#fff">$10M</p><p class="h-xs" style="color:#fff">Outside policy</p><p class="body-sm" style="color:rgba(255,255,255,.56)">Requires a separately established corporate or Board-level path.</p></div>
     </div>
-    <div class="themes" data-anim="up">
-      <span class="theme-chip">Positioning and packaging <b>7</b></span>
-      <span class="theme-chip">Access and experience <b>10</b></span>
-      <span class="theme-chip">Data products and sources <b>11</b></span>
-      <span class="theme-chip">Capacity <b>5</b></span>
-      <span class="theme-chip">Delivery <b>5</b></span>
-      <span class="theme-chip">Destinations <b>6</b></span>
-      <span class="theme-chip">Decisions Intelligence <b>4</b></span>
-      <span class="theme-chip">Implementation and operating <b>10</b></span>
-      <span class="theme-chip">Contract and governance <b>13</b></span>
-      <span class="theme-chip">Strategic credits <b>12</b></span>
-      <span class="theme-chip">Evaluation and service <b>7</b></span>
-    </div>
-    <p class="body-sm" style="margin-top:30px; max-width:64ch" data-anim="up">Confirmed reflects the current working direction. Working identifies a structure that still needs economic or operational validation. Open identifies an explicit unresolved policy choice.</p>
+    <p class="body-sm" style="margin-top:22px; max-width:74ch; color:rgba(255,255,255,.56)" data-anim="up">Measured across the full client organization, parent opportunity, contract term, affiliates and amendments. Requests may not be split, staged or annualized to reach a lower tier. No approval authority exists below SLT-3.</p>
   </div>
 </section>
 
-<!-- 14 ============================================================= -->
-<section class="slide" id="s14" data-title="Open before launch">
+<!-- 18 CREDIT LEDGER -->
+<section class="slide on-paper" id="s18" data-title="Credit ledger">
   <div class="slide-inner">
-    <div class="open-grid">
+    <h2 class="h-md" style="max-width:30ch; margin-bottom:12px" data-anim="up">Two recorded deal shapes, and what each one books.</h2>
+    <p class="body" style="max-width:62ch; margin-bottom:22px" data-anim="up">Gross attributed value is a product-management metric, not automatically recognized revenue. Unless ELT and Finance approve a funded allocation, real net-growth targets use net paid TGDP revenue after credits.</p>
+    <div class="legend" style="margin-bottom:18px" data-anim="up">
+      <span><i style="background:#0033CF"></i>Net paid TGDP value</span>
+      <span><i class="hatch"></i>Strategic credit applied</span>
+    </div>
+    <div class="ledger">
+      <div class="ledger-case" data-case="1" data-anim="up">
+        <div class="ledger-head">
+          <p class="h-sm">A $5M enterprise deal includes $500K of TGDP at no client charge</p>
+          <p class="kicker">Gross $500K</p>
+        </div>
+        <div class="bar-track" role="img" aria-label="All $500K of gross TGDP value is offset by credit, leaving zero net">
+          <div class="bar-seg is-credit" data-w="100"><span>Credit $500K</span></div>
+        </div>
+        <div class="ledger-figs">
+          <div><p class="kicker">Gross attributed TCV</p><b>$500K</b></div>
+          <div><p class="kicker">Credit granted</p><b>$500K</b></div>
+          <div><p class="kicker">Net TGDP TCV</p><b style="color:var(--danger)">$0</b></div>
+          <div><p class="kicker">Influenced enterprise TCV</p><b>$5M</b></div>
+        </div>
+        <p class="body-sm">Scorecard: $500K gross attributed adoption, $5M influenced, and $0 default net growth unless Finance and ELT approve a funded allocation.</p>
+      </div>
+      <div class="ledger-case" data-case="2" data-anim="up">
+        <div class="ledger-head">
+          <p class="h-sm">A $1.2M TGDP contract receives a $500K credit</p>
+          <p class="kicker">Gross $1.2M</p>
+        </div>
+        <div class="bar-track" role="img" aria-label="Of $1.2M gross, $500K is credit and $700K is net paid">
+          <div class="bar-seg is-credit" data-w="41.7"><span>Credit $500K</span></div>
+          <div class="bar-seg" data-w="58.3" style="background:#0033CF"><span>Net $700K</span></div>
+        </div>
+        <div class="ledger-figs on-net">
+          <div><p class="kicker">Gross attributed TCV</p><b>$1.2M</b></div>
+          <div><p class="kicker">Credit granted</p><b>$500K</b></div>
+          <div><p class="kicker">Net TGDP TCV</p><b>$700K</b></div>
+          <div><p class="kicker">Default net growth</p><b>$700K</b></div>
+        </div>
+        <p class="body-sm">Credit consumption is tracked monthly against the client's separate TGDP Galaxy Billing account.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 ATTRIBUTION -->
+<section class="slide" id="s19" data-title="Revenue attribution">
+  <div class="slide-inner">
+    <h2 class="h-md" style="max-width:26ch; margin-bottom:26px" data-anim="up">Five metrics, reported separately and never substituted for one another.</h2>
+    <div class="rows">
+      <div class="row-line" data-anim="up" style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr); gap:clamp(12px,2vw,30px)">
+        <p class="kicker">Metric</p><p class="kicker">Meaning</p><p class="kicker">Required use</p></div>
+      <div class="row-line" data-anim="up" style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr); gap:clamp(12px,2vw,30px)">
+        <p class="h-xs">Gross attributed TGDP TCV and ARR</p><p class="body-sm">Approved selling value of the named order before strategic credits</p><p class="body-sm">Internal product adoption and pipeline attribution</p></div>
+      <div class="row-line" data-anim="up" style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr); gap:clamp(12px,2vw,30px)">
+        <p class="h-xs">Strategic credit granted</p><p class="body-sm">Maximum approved offset available to the client</p><p class="body-sm">Executive exposure and funding control</p></div>
+      <div class="row-line" data-anim="up" style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr); gap:clamp(12px,2vw,30px)">
+        <p class="h-xs">Strategic credit consumed</p><p class="body-sm">Credit actually applied to eligible invoices</p><p class="body-sm">Monthly ledger and economic realization</p></div>
+      <div class="row-line" data-anim="up" style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr); gap:clamp(12px,2vw,30px)">
+        <p class="h-xs">Net TGDP TCV and ARR</p><p class="body-sm">Client consideration remaining after the credit</p><p class="body-sm">Default measure for real net-growth reporting</p></div>
+      <div class="row-line" data-anim="up" style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr); gap:clamp(12px,2vw,30px)">
+        <p class="h-xs">TGDP-influenced enterprise TCV</p><p class="body-sm">Broader deal value where TGDP materially supported the win</p><p class="body-sm">Influence metric only, never substituted for TGDP revenue</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 REGISTER (pinned scrub) -->
+<section class="slide on-paper reg-stage" id="s20" data-title="The decision register">
+  <div class="reg-head">
+    <div>
+      <p class="eyebrow" style="margin-bottom:8px">Consolidated decision register</p>
+      <h2 class="h-md">All ninety operative decisions, by theme.</h2>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center">
+      <span class="pill confirmed">84 confirmed</span><span class="pill working">5 working</span><span class="pill open">1 open</span>
+    </div>
+  </div>
+  <div class="reg-view"><div class="reg-track" id="regTrack"><div class="reg-row" style="padding-top:22px"><span></span><p class="kicker" style="grid-column:2/-1; color:var(--p-darker)">Positioning and packaging</p></div>
+<div class="reg-row"><span class="rid">POS-01</span><p class="rtopic">Commercial identity</p><p class="rpos">Sell TGDP as a distinct value-added data service</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">POS-02</span><p class="rtopic">Core</p><p class="rpos">Mandatory fixed platform subscription</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">POS-03</span><p class="rtopic">Payload entry</p><p class="rpos">Include eligible EDI Payload Data Product in Core</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">POS-04</span><p class="rtopic">Minimum purchase</p><p class="rpos">Core plus required processing-capacity band</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">POS-05</span><p class="rtopic">Revenue center</p><p class="rpos">Named intelligence and custom products at mature clients</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">POS-06</span><p class="rtopic">Portfolio bundle</p><p class="rpos">Do not launch a named-product portfolio bundle</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">POS-07</span><p class="rtopic">Launch breadth</p><p class="rpos">Start with a small three-to-five-product catalog</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row" style="padding-top:22px"><span></span><p class="kicker" style="grid-column:2/-1; color:var(--p-darker)">Access and experience</p></div>
+<div class="reg-row"><span class="rid">ACC-01</span><p class="rtopic">TG Data Explorer</p><p class="rpos">Included with unlimited client users</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">ACC-02</span><p class="rtopic">MCP</p><p class="rpos">Included for approved agents with no separate guardrail</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">ACC-03</span><p class="rtopic">Manual downloads</p><p class="rpos">Included and never counted as Delivery Services</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">ACC-04</span><p class="rtopic">Export control</p><p class="rpos">Use maximum export-size controls</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">ACC-05</span><p class="rtopic">REST APIs</p><p class="rpos">No public TGDP REST API</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">ACC-06</span><p class="rtopic">Test environment</p><p class="rpos">Shared test environment included</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">ACC-07</span><p class="rtopic">SSO provisioning</p><p class="rpos">Offer a custom SKU per identity provider and environment</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">ACC-08</span><p class="rtopic">Aviator exploration</p><p class="rpos">Include natural-language exploration within TG Data Explorer and Core</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">ACC-09</span><p class="rtopic">Aviator commercial meter</p><p class="rpos">No separate Aviator SKU, seat charge or credit consumption</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">ACC-10</span><p class="rtopic">Aviator action boundary</p><p class="rpos">Included capability is governed and read-only</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row" style="padding-top:22px"><span></span><p class="kicker" style="grid-column:2/-1; color:var(--p-darker)">Data products and sources</p></div>
+<div class="reg-row"><span class="rid">DP-01</span><p class="rtopic">Standard products</p><p class="rpos">Engineering builds standard governed and outcome-ready layers</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DP-02</span><p class="rtopic">Client-specific products</p><p class="rpos">PS builds client-specific transformations and solutions</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DP-03</span><p class="rtopic">Custom transition</p><p class="rpos">No mandatory productization trigger</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DP-04</span><p class="rtopic">Post-launch changes</p><p class="rpos">Paid PS change request</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DP-05</span><p class="rtopic">Multi-source price</p><p class="rpos">Do not automatically charge more than single-source products</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DP-06</span><p class="rtopic">Business Network sources</p><p class="rpos">Any eligible BN application may contribute data</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DP-07</span><p class="rtopic">Independent data license</p><p class="rpos">TGDP may license existing source data independently</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DP-08</span><p class="rtopic">Absent source</p><p class="rpos">Source data is unavailable when the client does not operate the source application</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DP-09</span><p class="rtopic">External client data</p><p class="rpos">Consider later, not at launch</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DP-10</span><p class="rtopic">AI efficiency</p><p class="rpos">Model transaction data once and serve governed context to agents</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DP-11</span><p class="rtopic">Extended retention</p><p class="rpos">Offer selectable 3-, 4-, 5- and 7-year history SKUs</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row" style="padding-top:22px"><span></span><p class="kicker" style="grid-column:2/-1; color:var(--p-darker)">Capacity</p></div>
+<div class="reg-row"><span class="rid">CAP-01</span><p class="rtopic">Processing unit</p><p class="rpos">Uncompressed logical data processed</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">CAP-02</span><p class="rtopic">Pool</p><p class="rpos">Pool capacity across licensed products</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">CAP-03</span><p class="rtopic">SKU</p><p class="rpos">Capacity is separate and required</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">CAP-04</span><p class="rtopic">Renewal band</p><p class="rpos">Client selects based on forecast</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">CAP-05</span><p class="rtopic">Overage</p><p class="rpos">Charge the next capacity band monthly</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row" style="padding-top:22px"><span></span><p class="kicker" style="grid-column:2/-1; color:var(--p-darker)">Delivery</p></div>
+<div class="reg-row"><span class="rid">DEL-01</span><p class="rtopic">Meter interaction</p><p class="rpos">Meter processing and delivery independently</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DEL-02</span><p class="rtopic">Duplicate delivery</p><p class="rpos">Count bytes for each destination</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DEL-03</span><p class="rtopic">Internal hops</p><p class="rpos">Never billable</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DEL-04</span><p class="rtopic">Failed attempts</p><p class="rpos">Define failed delivery, retry and test-volume exclusions</p><span class="rstat"><span class="pill open">Open</span></span></div>
+<div class="reg-row"><span class="rid">DEL-05</span><p class="rtopic">Second region</p><p class="rpos">Fixed multi-region add-on</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row" style="padding-top:22px"><span></span><p class="kicker" style="grid-column:2/-1; color:var(--p-darker)">Destinations</p></div>
+<div class="reg-row"><span class="rid">DST-01</span><p class="rtopic">Boundary</p><p class="rpos">Deliver to storage or MFT, not directly to warehouses</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DST-02</span><p class="rtopic">GCS</p><p class="rpos">First preferred cloud destination</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DST-03</span><p class="rtopic">OpenText MFTaaS</p><p class="rpos">Compatibility route for non-hyperscaler clients</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DST-04</span><p class="rtopic">ADLS Gen2</p><p class="rpos">Third preferred destination</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DST-05</span><p class="rtopic">Amazon S3</p><p class="rpos">Fourth preferred destination</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DST-06</span><p class="rtopic">Activation model</p><p class="rpos">Target standard activation in one hour or one afternoon</p><span class="rstat"><span class="pill working">Working</span></span></div>
+<div class="reg-row" style="padding-top:22px"><span></span><p class="kicker" style="grid-column:2/-1; color:var(--p-darker)">Decisions Intelligence</p></div>
+<div class="reg-row"><span class="rid">DI-01</span><p class="rtopic">Seat types</p><p class="rpos">Viewer and creator</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DI-02</span><p class="rtopic">Premium model</p><p class="rpos">Price by seat type, not feature-by-feature</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DI-03</span><p class="rtopic">Product access</p><p class="rpos">One DI subscription spans all licensed products</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">DI-04</span><p class="rtopic">Price floor</p><p class="rpos">Embedded analytics cost plus margin floor</p><span class="rstat"><span class="pill working">Working</span></span></div>
+<div class="reg-row" style="padding-top:22px"><span></span><p class="kicker" style="grid-column:2/-1; color:var(--p-darker)">Implementation and operating</p></div>
+<div class="reg-row"><span class="rid">OPS-01</span><p class="rtopic">Primary delivery partner</p><p class="rpos">Professional Services</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">OPS-02</span><p class="rtopic">Engineering role</p><p class="rpos">Source pipelines and initial bronze layers</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">OPS-03</span><p class="rtopic">Fixed packages</p><p class="rpos">Core, catalog product, connector and DI setup</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">OPS-04</span><p class="rtopic">Separate estimates</p><p class="rpos">Maps, rules, connectors, analytics and security</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">OPS-05</span><p class="rtopic">Activation requirement</p><p class="rpos">Use a standard PS package without custom-project behavior</p><span class="rstat"><span class="pill working">Working</span></span></div>
+<div class="reg-row"><span class="rid">OPS-06</span><p class="rtopic">Transaction transformation</p><p class="rpos">PS may charge by transaction bands actually transformed during implementation, backfill or remediation</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">OPS-07</span><p class="rtopic">Custom dashboards</p><p class="rpos">PS separately charges for client-specific Looker dashboard creation</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">OPS-08</span><p class="rtopic">LookML models</p><p class="rpos">PS separately charges for custom LookML models and Explores</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">OPS-09</span><p class="rtopic">Map maintenance</p><p class="rpos">Transformation-map updates are paid PS change units</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">OPS-10</span><p class="rtopic">Cross-reference maintenance</p><p class="rpos">Initial loads and updates are separately chargeable</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row" style="padding-top:22px"><span></span><p class="kicker" style="grid-column:2/-1; color:var(--p-darker)">Contract and governance</p></div>
+<div class="reg-row"><span class="rid">COM-01</span><p class="rtopic">Terms</p><p class="rpos">One, three or five years</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">COM-02</span><p class="rtopic">Co-terming</p><p class="rpos">Allowed, with separate TGDP identity and price</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">COM-03</span><p class="rtopic">Billing account</p><p class="rpos">Separate Galaxy Billing account linked to same client org</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">COM-04</span><p class="rtopic">Billing cadence</p><p class="rpos">Monthly</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">COM-05</span><p class="rtopic">Price protection</p><p class="rpos">Protect committed contract term</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">COM-06</span><p class="rtopic">Margin target</p><p class="rpos">OpenText standard policy</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">COM-07</span><p class="rtopic">List price</p><p class="rpos">Catalog price with margin floor</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">COM-08</span><p class="rtopic">Attributed costs</p><p class="rpos">Cloud, egress, operations, support, engineering amortization and PS</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">COM-09</span><p class="rtopic">Discount control</p><p class="rpos">Standard cost-plus / margin governance</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">COM-10</span><p class="rtopic">Quote authority</p><p class="rpos">Central commercial desk</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">COM-11</span><p class="rtopic">Renewal owner</p><p class="rpos">Client Executive</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">COM-12</span><p class="rtopic">Sales compensation</p><p class="rpos">Standard OpenText model</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">COM-13</span><p class="rtopic">Retention versus term</p><p class="rpos">Retention tier is independent of contract duration</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row" style="padding-top:22px"><span></span><p class="kicker" style="grid-column:2/-1; color:var(--p-darker)">Strategic credits</p></div>
+<div class="reg-row"><span class="rid">CRD-01</span><p class="rtopic">Commercial form</p><p class="rpos">Retain named TGDP charges and offset them with a separate strategic-credit SKU</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">CRD-02</span><p class="rtopic">Billing ledger</p><p class="rpos">Tie each credit lot to the separate TGDP Galaxy Billing account</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">CRD-03</span><p class="rtopic">Client visibility</p><p class="rpos">Show gross charge, credit applied, balance, expiry and net due</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">CRD-04</span><p class="rtopic">Eligibility</p><p class="rpos">Use an explicit recurring-SKU allowlist; exclude variable and pass-through costs by default</p><span class="rstat"><span class="pill working">Working</span></span></div>
+<div class="reg-row"><span class="rid">CRD-05</span><p class="rtopic">Up to $2M</p><p class="rpos">SLT-3 or higher approval</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">CRD-06</span><p class="rtopic">$2M-$5M</p><p class="rpos">ELT-2 or higher approval</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">CRD-07</span><p class="rtopic">$5M-$10M</p><p class="rpos">CEO approval</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">CRD-08</span><p class="rtopic">Lower authority</p><p class="rpos">No approval authority below SLT-3</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">CRD-09</span><p class="rtopic">Aggregation</p><p class="rpos">Measure cumulative exposure across org, term, affiliates and amendments</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">CRD-10</span><p class="rtopic">Attribution</p><p class="rpos">Report gross attributed, credit, net paid and influenced value separately</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">CRD-11</span><p class="rtopic">Growth treatment</p><p class="rpos">Default real net growth to net paid revenue unless ELT and Finance approve funded allocation</p><span class="rstat"><span class="pill working">Working</span></span></div>
+<div class="reg-row"><span class="rid">CRD-12</span><p class="rtopic">Decision record</p><p class="rpos">Require an approval ID before Deal Desk can issue the credit</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row" style="padding-top:22px"><span></span><p class="kicker" style="grid-column:2/-1; color:var(--p-darker)">Evaluation and service</p></div>
+<div class="reg-row"><span class="rid">LIFE-01</span><p class="rtopic">Trial</p><p class="rpos">No standard trial before contract</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">LIFE-02</span><p class="rtopic">Proof of value</p><p class="rpos">Commercial treatment decided case by case</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">LIFE-03</span><p class="rtopic">Usage visibility</p><p class="rpos">Monthly statement</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">LIFE-04</span><p class="rtopic">Premium SLA</p><p class="rpos">Platform availability</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">LIFE-05</span><p class="rtopic">Exit</p><p class="rpos">Time-limited manual export included</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">LIFE-06</span><p class="rtopic">Year-one measure</p><p class="rpos">Number of paid clients</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div>
+<div class="reg-row"><span class="rid">LIFE-07</span><p class="rtopic">Failure condition</p><p class="rpos">Absorption into Managed Services</p><span class="rstat"><span class="pill confirmed">Confirmed</span></span></div></div></div>
+</section>
+
+<!-- 21 CLOSE -->
+<section class="slide" id="s21" data-title="Open before launch">
+  <div class="slide-inner">
+    <div class="split" style="gap:clamp(24px,4vw,64px)">
       <div>
-        <h2 class="h-md" style="max-width:20ch; margin-bottom:10px" data-anim="up">Eighteen items require validation before a published price card.</h2>
-        <p class="body-sm" style="margin-bottom:30px" data-anim="up">The model is directionally complete. These carry named owners.</p>
-        <div class="open-list">
+        <h2 class="h-md" style="max-width:20ch; margin-bottom:8px" data-anim="up">Eighteen items require validation before a published price card.</h2>
+        <p class="body-sm" style="margin-bottom:22px" data-anim="up">The model is directionally complete. These carry named owners.</p>
+        <div>
           <div class="open-row" data-anim="up"><span class="n">01</span><div><p class="body">Exact Core list price and entry-band economics</p><p class="who">Product, Finance, Deal Desk</p></div></div>
           <div class="open-row" data-anim="up"><span class="n">02</span><div><p class="body">Processing-capacity thresholds and logical-byte calculation</p><p class="who">Product, Engineering, Finance</p></div></div>
           <div class="open-row" data-anim="up"><span class="n">03</span><div><p class="body">Included payload history, refresh and export limits</p><p class="who">Product, Engineering, Legal</p></div></div>
           <div class="open-row" data-anim="up"><span class="n">04</span><div><p class="body">AI token and compute savings baseline</p><p class="who">Product, Engineering, Finance</p></div></div>
-          <div class="open-row" data-anim="up"><span class="n">05</span><div><p class="body">Strategic-credit accounting and funding treatment</p><p class="who">Finance, ELT, Product Finance</p></div></div>
-          <div class="open-row" data-anim="up"><span class="n">06</span><div><p class="body">Named executive authority list and delegation rules</p><p class="who">CEO Office, Legal, Deal Desk</p></div></div>
+          <div class="open-row" data-anim="up"><span class="n">05</span><div><p class="body">PS transaction, map, cross-reference and analytics rate card</p><p class="who">PS Leadership, Finance, Deal Desk</p></div></div>
+          <div class="open-row" data-anim="up"><span class="n">06</span><div><p class="body">Strategic-credit accounting, funding and operating specification</p><p class="who">Finance, ELT, Deal Desk, Galaxy Billing, Legal</p></div></div>
         </div>
-        <p class="body-sm" style="margin-top:20px" data-anim="up">Twelve further items cover delivery billing policy, the launch product list, PS rate card, retention pricing, SSO scope, availability tiers and Galaxy Billing implementation.</p>
+        <p class="body-sm" style="margin-top:16px" data-anim="up">Twelve further items cover delivery billing policy, the launch product list, retention pricing, SSO scope, availability tiers, DI seat rights, custom-product IP language and the named executive authority list.</p>
       </div>
       <div data-anim="up">
-        <p class="kicker" style="margin-bottom:18px">Recommended next internal sequence</p>
+        <p class="kicker" style="margin-bottom:14px">Recommended next internal sequence</p>
         <ol class="seq">
           <li><b>01</b><span>Validate unit economics and price hypotheses with Finance and Deal Desk</span></li>
           <li><b>02</b><span>Confirm the standard PS activation package and the Engineering to PS handoff</span></li>
@@ -682,6 +1015,10 @@ main{margin-left:var(--rail)}
           <li><b>05</b><span>Create audience-specific presentations for Deal Desk, Client Executives, PS and Engineering</span></li>
           <li><b>06</b><span>Approve the strategic-credit policy before any deal team represents TGDP as included</span></li>
         </ol>
+        <div class="card-flat" style="margin-top:18px">
+          <p class="kicker" style="margin-bottom:8px">End state</p>
+          <p class="body">Clients begin with governed payload access, expand into reusable intelligence products, automate delivery into their data ecosystem and fund new products, without TGDP becoming either a free Managed Services entitlement or a custom-integration project business.</p>
+        </div>
       </div>
     </div>
     <div class="footer-note">
@@ -726,48 +1063,34 @@ main{margin-left:var(--rail)}
 (function () {
   "use strict";
   if (!window.gsap || !window.ScrollTrigger) return;
-
   gsap.registerPlugin(ScrollTrigger);
   gsap.defaults({ duration: 0.8, ease: "power3.out" });
+  document.documentElement.classList.add("js-on");
 
-  var root = document.documentElement;
-  root.classList.add("js-on");
-
-  /* ---------------------------------------------------------------
-     Navigation rail. Real navigation: it names every slide, marks the
-     current one, and jumps. Built from the DOM so the list cannot
-     drift from the slides.
-     --------------------------------------------------------------- */
   var slides = Array.prototype.slice.call(document.querySelectorAll("[data-title]"));
-  var stackWrap = document.getElementById("stackWrap");
   var railList = document.getElementById("railList");
   var railProgress = document.getElementById("railProgress");
   var topProgress = document.getElementById("topProgress");
   var topCount = document.getElementById("topCount");
-  var buttons = [];
-  var current = 0;
+  var buttons = [], current = -1;
 
   slides.forEach(function (slide, i) {
     var b = document.createElement("button");
-    b.className = "rail-item";
-    b.type = "button";
+    b.className = "rail-item"; b.type = "button";
     b.setAttribute("aria-current", i === 0 ? "true" : "false");
     b.innerHTML = '<span class="n">' + String(i + 1).padStart(2, "0") + "</span><span>" +
       slide.getAttribute("data-title") + "</span>";
     b.addEventListener("click", function () { goTo(i); });
-    railList.appendChild(b);
-    buttons.push(b);
+    railList.appendChild(b); buttons.push(b);
   });
 
-  function prefersReduced() {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  }
+  function reduced() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
   function goTo(i) {
-    var target = slides[Math.max(0, Math.min(slides.length - 1, i))];
-    if (!target) return;
-    var y = target.getBoundingClientRect().top + window.pageYOffset;
-    window.scrollTo({ top: y, behavior: prefersReduced() ? "auto" : "smooth" });
+    var t = slides[Math.max(0, Math.min(slides.length - 1, i))];
+    if (!t) return;
+    window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset,
+                      behavior: reduced() ? "auto" : "smooth" });
   }
 
   function setCurrent(i) {
@@ -775,19 +1098,26 @@ main{margin-left:var(--rail)}
     current = i;
     buttons.forEach(function (b, n) { b.setAttribute("aria-current", n === i ? "true" : "false"); });
     if (topCount) topCount.textContent = (i + 1) + " / " + slides.length;
-    var active = buttons[i];
-    if (active && railList.scrollHeight > railList.clientHeight) {
-      var top = active.offsetTop - railList.clientHeight / 2 + active.clientHeight / 2;
-      railList.scrollTo({ top: top, behavior: prefersReduced() ? "auto" : "smooth" });
+    var a = buttons[i];
+    if (a && railList.scrollHeight > railList.clientHeight) {
+      railList.scrollTo({ top: a.offsetTop - railList.clientHeight / 2 + a.clientHeight / 2,
+                          behavior: reduced() ? "auto" : "smooth" });
     }
+  }
+
+  function syncRail() {
+    var line = window.innerHeight * 0.45, idx = 0;
+    for (var i = 0; i < slides.length; i++) {
+      if (slides[i].getBoundingClientRect().top <= line) idx = i;
+    }
+    setCurrent(idx);
   }
 
   document.addEventListener("keydown", function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     var tag = (e.target && e.target.tagName) || "";
     if (tag === "INPUT" || tag === "TEXTAREA") return;
-    if (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === "PageDown" ||
-        (e.key === " " && !e.shiftKey)) {
+    if (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && !e.shiftKey)) {
       e.preventDefault(); goTo(current + 1);
     } else if (e.key === "ArrowUp" || e.key === "ArrowLeft" || e.key === "PageUp") {
       e.preventDefault(); goTo(current - 1);
@@ -795,25 +1125,8 @@ main{margin-left:var(--rail)}
     else if (e.key === "End") { e.preventDefault(); goTo(slides.length - 1); }
   });
 
-  /* Scroll progress and current-slide tracking, both driven by one
-     ScrollTrigger update. Reading positions directly (rather than one
-     toggle per slide) keeps the rail correct when the viewer jumps
-     straight to a slide instead of scrolling into it.
-     Slide 12 stays current through the pinned price stack that follows
-     it, because the next slide's top is what ends its range. */
-  function syncRail() {
-    var line = window.innerHeight * 0.45;
-    var idx = 0;
-    for (var i = 0; i < slides.length; i++) {
-      if (slides[i].getBoundingClientRect().top <= line) idx = i;
-    }
-    setCurrent(idx);
-  }
-
   ScrollTrigger.create({
-    trigger: document.body,
-    start: "top top",
-    end: "bottom bottom",
+    trigger: document.body, start: "top top", end: "bottom bottom",
     onUpdate: function (self) {
       var pct = (self.progress * 100).toFixed(2) + "%";
       if (railProgress) railProgress.style.width = pct;
@@ -822,171 +1135,225 @@ main{margin-left:var(--rail)}
     },
     onRefresh: syncRail
   });
-
-  /* A smooth scroll can finish a frame after the last scroll update,
-     which would leave the rail one slide behind. */
   ScrollTrigger.addEventListener("scrollEnd", syncRail);
 
-  /* ---------------------------------------------------------------
-     Motion. gsap.matchMedia keeps desktop choreography, mobile
-     simplification and reduced motion in one place, and reverts each
-     automatically when its query stops matching.
-     --------------------------------------------------------------- */
+  /* ---------- Shared data for the worked build-up ---------- */
+  var buildRows = gsap.utils.toArray("#buildRows .build-row");
+  var buildSegs = gsap.utils.toArray("#buildBar .bar-seg");
+  var elTotal = document.getElementById("buildTotal");
+  var elRec = document.getElementById("buildRec");
+  var elOne = document.getElementById("buildOne");
+
+  function money(k) { return "$" + Math.round(k) + "K"; }
+
+  function renderBuild(p) {
+    var vals = buildRows.map(function (r) {
+      var lo = Number(r.getAttribute("data-low")), hi = Number(r.getAttribute("data-high"));
+      return lo + (hi - lo) * p;
+    });
+    var total = vals.reduce(function (a, b) { return a + b; }, 0);
+    buildRows.forEach(function (r, i) {
+      r.querySelector("[data-amt]").textContent = money(vals[i]);
+    });
+    var trackH = buildSegs.length && buildSegs[0].parentElement
+      ? buildSegs[0].parentElement.clientHeight : 0;
+    buildSegs.forEach(function (s, i) {
+      var share = vals[i] / total;
+      s.style.height = (share * 100).toFixed(2) + "%";
+      var v = s.querySelector("[data-segv]");
+      if (v) v.textContent = money(vals[i]);
+      /* Drop the label, then the value, rather than letting either clip. */
+      var px = share * trackH;
+      s.setAttribute("data-tight", px < 26 ? "2" : (px < 44 ? "1" : "0"));
+    });
+    if (elTotal) elTotal.textContent = money(total);
+    if (elRec) elRec.textContent = money(vals[0] + vals[1] + vals[2]);
+    if (elOne) elOne.textContent = money(vals[3]);
+  }
+  renderBuild(0);
+
+  /* ---------- Register scrub ---------- */
+  var regTrack = document.getElementById("regTrack");
+  var regView = regTrack ? regTrack.parentElement : null;
+  var regRows = regTrack ? gsap.utils.toArray("#regTrack .reg-row") : [];
+  var regTops = [], regShift = 0, regLive = -1;
+
+  function measureRegister() {
+    if (!regTrack) return;
+    regTops = regRows.map(function (r) { return r.offsetTop + r.offsetHeight / 2; });
+    regShift = Math.max(0, regTrack.scrollHeight - regView.clientHeight);
+  }
+
+  function setRegLive(y) {
+    if (!regRows.length) return;
+    var focus = -y + regView.clientHeight / 2, best = 0, bestD = Infinity;
+    for (var i = 0; i < regTops.length; i++) {
+      var d = Math.abs(regTops[i] - focus);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    if (best === regLive) return;
+    if (regLive > -1 && regRows[regLive]) regRows[regLive].classList.remove("is-live");
+    regRows[best].classList.add("is-live");
+    regLive = best;
+  }
+
+  /* ---------- Motion ---------- */
   var mm = gsap.matchMedia();
 
   mm.add({
-    isDesktop: "(min-width: 901px)",
-    isMobile: "(max-width: 900px)",
+    isDesktop: "(min-width: 961px)",
+    isMobile: "(max-width: 960px)",
     reduce: "(prefers-reduced-motion: reduce)"
   }, function (ctx) {
     var c = ctx.conditions;
 
-    /* Reduced motion: land every element in its final state, no
-       scrub, no pin, no travel. */
     if (c.reduce) {
       gsap.set("[data-anim='up']", { opacity: 1, y: 0 });
       gsap.set("[data-anim='rule']", { scaleX: 1, clearProps: "transform" });
-      gsap.set("[data-anim='clip'] .mline > span", { yPercent: 0, clearProps: "transform" });
-      gsap.set("[data-pane] .contrast-row, [data-pane] .head", { opacity: 1, x: 0 });
-      document.querySelectorAll("[data-count]").forEach(function (el) {
-        el.textContent = format(el, Number(el.getAttribute("data-count")));
+      gsap.set("[data-anim='clip'] .mline > span", { yPercent: 0, y: 0, clearProps: "transform" });
+      gsap.set("[data-pane] > *", { opacity: 1, x: 0 });
+      gsap.set(".bar-track", { clipPath: "none" });
+      document.querySelectorAll(".ledger-case .bar-seg[data-w]").forEach(function (s) {
+        s.style.width = s.getAttribute("data-w") + "%";
       });
+      renderBuild(1);
+      measureRegister();
+      setRegLive(0);
       return;
     }
 
-    /* Entrance reveals. Storytelling: each slide states its claim as
-       it arrives, in reading order. */
+    /* Entrance reveals, in reading order per slide. */
     document.querySelectorAll("section, #stackWrap").forEach(function (sec) {
       var ups = sec.querySelectorAll("[data-anim='up']");
       if (ups.length) {
-        gsap.fromTo(ups,
-          { opacity: 0, y: 26 },
-          {
-            opacity: 1, y: 0, duration: 0.75, stagger: 0.07,
-            scrollTrigger: { trigger: sec, start: "top 72%" }
-          }
-        );
+        gsap.fromTo(ups, { opacity: 0, y: 30 }, {
+          opacity: 1, y: 0, duration: 0.8, stagger: 0.06,
+          scrollTrigger: { trigger: sec, start: "top 74%" }
+        });
       }
       var rule = sec.querySelector("[data-anim='rule']");
       if (rule) {
         gsap.fromTo(rule, { scaleX: 0 }, {
-          scaleX: 1, duration: 0.7, ease: "power2.inOut",
-          transformOrigin: "left center",
-          scrollTrigger: { trigger: sec, start: "top 72%" }
+          scaleX: 1, duration: 0.7, ease: "power2.inOut", transformOrigin: "left center",
+          scrollTrigger: { trigger: sec, start: "top 74%" }
         });
       }
     });
 
-    /* Masthead lines. Hierarchy: the headline assembles line by line
-       so the eye lands on it before anything else. */
+    /* Headlines assemble line by line. y:0 is explicit on both ends so the
+       CSS base transform is not composed into the tween as a pixel offset. */
     document.querySelectorAll("[data-anim='clip']").forEach(function (h) {
-      /* y:0 is explicit on both ends. Without it GSAP parses the CSS
-         base transform into a cached pixel offset and composes it with
-         yPercent, so the line never fully returns to the baseline. */
       gsap.fromTo(h.querySelectorAll(".mline > span"),
-        { yPercent: 105, y: 0 },
-        {
-          yPercent: 0, y: 0, duration: 1.05, ease: "power4.out", stagger: 0.09,
-          scrollTrigger: { trigger: h, start: "top 82%" }
-        }
-      );
+        { yPercent: 106, y: 0 },
+        { yPercent: 0, y: 0, duration: 1.05, ease: "power4.out", stagger: 0.085,
+          scrollTrigger: { trigger: h, start: "top 84%" } });
     });
 
-    /* The AI-economics contrast. The two approaches arrive from
-       opposite sides because the contrast between them is the point. */
+    /* Slide headers drift against the scroll, so a slide feels like it
+       settles into place rather than arriving flat. */
+    if (c.isDesktop) {
+      document.querySelectorAll(".slide-inner > .eyebrow, .slide-inner > h2").forEach(function (el) {
+        gsap.fromTo(el, { y: 26 }, {
+          y: -26, ease: "none",
+          scrollTrigger: { trigger: el.closest("section"), start: "top bottom", end: "bottom top", scrub: 0.6 }
+        });
+      });
+    }
+
+    /* The AI-economics panes arrive from opposite sides: the contrast is
+       the argument. */
     var raw = document.querySelector("[data-pane='raw']");
     var modeled = document.querySelector("[data-pane='modeled']");
     if (raw && modeled) {
-      var paneST = { trigger: raw.closest("section"), start: "top 62%" };
-      gsap.from(raw.children, {
-        x: c.isDesktop ? -44 : -18, opacity: 0, duration: 0.7,
-        stagger: 0.06, scrollTrigger: paneST
-      });
-      gsap.from(modeled.children, {
-        x: c.isDesktop ? 44 : 18, opacity: 0, duration: 0.7,
-        stagger: 0.06, scrollTrigger: paneST
-      });
+      var st = { trigger: raw.closest("section"), start: "top 64%" };
+      gsap.from(raw.children, { x: c.isDesktop ? -46 : -16, opacity: 0, duration: 0.75, stagger: 0.05, scrollTrigger: st });
+      gsap.from(modeled.children, { x: c.isDesktop ? 46 : 16, opacity: 0, duration: 0.75, stagger: 0.05, scrollTrigger: st });
     }
 
-    /* Counters. Feedback: the register figures are real counts from
-       the source document, so they resolve to their true values. */
-    document.querySelectorAll("[data-count]").forEach(function (el) {
-      var target = Number(el.getAttribute("data-count"));
-      var proxy = { v: 0 };
-      el.textContent = format(el, 0);
-      gsap.to(proxy, {
-        v: target, duration: 1.4, ease: "power2.out",
-        scrollTrigger: { trigger: el, start: "top 85%" },
-        onUpdate: function () { el.textContent = format(el, proxy.v); }
+    /* Ledger bars wipe open. clip-path keeps the label geometry intact
+       and stays off the layout path. */
+    document.querySelectorAll(".ledger-case").forEach(function (cse) {
+      cse.querySelectorAll(".bar-seg[data-w]").forEach(function (s) {
+        s.style.width = s.getAttribute("data-w") + "%";
       });
+      gsap.fromTo(cse.querySelector(".bar-track"),
+        { clipPath: "inset(0 100% 0 0)" },
+        { clipPath: "inset(0 0% 0 0)", duration: 1.1, ease: "power3.inOut",
+          scrollTrigger: { trigger: cse, start: "top 76%" } });
     });
 
-    /* Desktop-only choreography below. */
-    if (!c.isDesktop) return;
+    /* Desktop-only pinned choreography. */
+    if (!c.isDesktop) {
+      renderBuild(1);
+      measureRegister();
+      setRegLive(0);
+      return;
+    }
 
-    /* Horizontal pan across the eight commercial components.
-       Storytelling: the foundation reads as one continuous stack
-       rather than eight disconnected tiles. */
+    /* SKU tiers pan horizontally while pinned: twenty-one SKUs read as
+       one catalog rather than a wall of tiles. */
     var track = document.getElementById("panTrack");
-    var panSection = document.getElementById("s6");
+    var panSection = document.getElementById("s10");
     if (track && panSection) {
-      var distance = function () {
-        return Math.max(0, track.scrollWidth - window.innerWidth + 48);
-      };
+      var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth + 40); };
       gsap.to(track, {
-        x: function () { return -distance(); },
-        ease: "none",
-        scrollTrigger: {
-          trigger: panSection,
-          start: "top top",
-          end: function () { return "+=" + distance(); },
-          pin: true,
-          scrub: 1,
-          invalidateOnRefresh: true,
-          anticipatePin: 1
-        }
+        x: function () { return -dist(); }, ease: "none",
+        scrollTrigger: { trigger: panSection, start: "top top", end: function () { return "+=" + dist(); },
+                         pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 }
       });
       gsap.from(track.children, {
-        opacity: 0, y: 30, duration: 0.6, stagger: 0.05,
-        scrollTrigger: { trigger: panSection, start: "top 60%" }
+        opacity: 0, y: 34, duration: 0.6, stagger: 0.04,
+        scrollTrigger: { trigger: panSection, start: "top 62%" }
       });
     }
 
-    /* Sticky stack for the price hypotheses. Hierarchy: each figure
-       holds the viewport alone, then recedes under the next. */
+    /* The worked configuration walks from the low end of every published
+       range to the high end as you scroll. The numbers are the animation. */
+    var buildSection = document.getElementById("s15");
+    if (buildSection && buildRows.length) {
+      ScrollTrigger.create({
+        trigger: buildSection, start: "top top", end: "+=1400", pin: true, scrub: 0.5,
+        onUpdate: function (self) { renderBuild(self.progress); },
+        onRefresh: function (self) { renderBuild(self.progress); }
+      });
+    }
+
+    /* Price hypotheses stack, each figure holding the viewport alone. */
+    var stackWrap = document.getElementById("stackWrap");
     if (stackWrap) {
       var cards = gsap.utils.toArray("#stackWrap .stack-card");
       gsap.set(cards, { zIndex: function (i) { return i + 1; } });
       cards.forEach(function (card, i) {
         if (i === cards.length - 1) return;
         ScrollTrigger.create({
-          trigger: card,
-          start: "top top",
-          endTrigger: cards[cards.length - 1],
-          end: "top top",
-          pin: true,
-          pinSpacing: false
+          trigger: card, start: "top top", endTrigger: cards[cards.length - 1],
+          end: "top top", pin: true, pinSpacing: false
         });
         gsap.to(card, {
-          scale: 0.94,
-          "--dim": 0.62,
-          ease: "none",
-          scrollTrigger: {
-            trigger: cards[i + 1],
-            start: "top bottom",
-            end: "top top",
-            scrub: true
-          }
+          scale: 0.95, "--dim": 0.66, ease: "none",
+          scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top top", scrub: true }
         });
       });
     }
-  });
 
-  function format(el, v) {
-    var prefix = el.getAttribute("data-prefix") || "";
-    var suffix = el.getAttribute("data-suffix") || "";
-    return prefix + Math.round(v) + suffix;
-  }
+    /* The register scrolls through itself while pinned, lifting the row
+       under the read line. Ninety decisions in one continuous pass. */
+    var regSection = document.getElementById("s20");
+    if (regSection && regTrack) {
+      measureRegister();
+      ScrollTrigger.create({
+        trigger: regSection, start: "top top",
+        end: function () { return "+=" + Math.max(1200, regShift * 1.1); },
+        pin: true, scrub: 0.6, invalidateOnRefresh: true,
+        onRefresh: measureRegister,
+        onUpdate: function (self) {
+          var y = -regShift * self.progress;
+          gsap.set(regTrack, { y: y });
+          setRegLive(y);
+        }
+      });
+    }
+  });
 
   window.addEventListener("load", function () { ScrollTrigger.refresh(); syncRail(); });
 })();
